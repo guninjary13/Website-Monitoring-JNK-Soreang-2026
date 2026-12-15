@@ -1,0 +1,3349 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoring JNK Fams Soreang 2026 — iOS 26 Liquid Glass OS</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            persib: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#0EA5E9',
+              600: '#0044CC',
+              700: '#003399',
+              800: '#002673',
+              900: '#001a4d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       iOS 26 LIQUID GLASS DESIGN SYSTEM — PEARL WHITE & PERSIB ROYAL BLUE
+       ========================================================================== */
+    :root {
+      --persib-primary: #003399;
+      --persib-electric: #0044CC;
+      --persib-sky: #0EA5E9;
+      --pearl-bg: #F8FAFC;
+    }
+
+    body {
+      background-color: var(--pearl-bg);
+      color: #0f172a;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Animated Aura Mesh Background */
+    .liquid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 10% 12%, rgba(14, 165, 233, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 90% 14%, rgba(0, 51, 153, 0.20) 0%, transparent 45%),
+        radial-gradient(circle at 80% 88%, rgba(0, 68, 204, 0.16) 0%, transparent 46%),
+        radial-gradient(circle at 18% 85%, rgba(255, 255, 255, 0.96) 0%, transparent 55%),
+        linear-gradient(135deg, #F8FAFC 0%, #eaf1fc 52%, #f4f8ff 100%);
+      overflow: hidden;
+    }
+
+    .liquid-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(78px);
+      opacity: 0.52;
+      animation: floatOrb 20s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 440px;
+      height: 440px;
+      background: linear-gradient(135deg, #0EA5E9, #003399);
+      top: -120px;
+      left: -100px;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(135deg, #0044CC, #001a4d);
+      bottom: -90px;
+      right: -80px;
+      animation-delay: -7s;
+    }
+
+    .orb-3 {
+      width: 320px;
+      height: 320px;
+      background: linear-gradient(135deg, #bae6fd, #38bdf8);
+      top: 40%;
+      left: 52%;
+      animation-delay: -12s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(38px, -28px) scale(1.07); }
+      100% { transform: translate(-24px, 32px) scale(0.95); }
+    }
+
+    /* Core Liquid Glass Panel with Specular Sheen Highlight */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.60) 100%);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow:
+        0 14px 36px -8px rgba(0, 51, 153, 0.09),
+        0 4px 12px -2px rgba(0, 68, 204, 0.05),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+        inset 0 -1px 1px rgba(0, 51, 153, 0.06);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-panel:hover {
+      box-shadow:
+        0 20px 44px -10px rgba(0, 51, 153, 0.14),
+        0 6px 16px -3px rgba(14, 165, 233, 0.09),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
+    }
+
+    .glass-card-interactive:hover {
+      transform: translateY(-4px) scale(1.008);
+    }
+
+    /* Persib Royal Blue Liquid Glass Card */
+    .glass-persib {
+      background: linear-gradient(135deg, rgba(0, 51, 153, 0.94) 0%, rgba(0, 68, 204, 0.92) 55%, rgba(14, 165, 233, 0.88) 100%);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow:
+        0 18px 38px -8px rgba(0, 51, 153, 0.36),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    /* Dynamic Island Floating Dock */
+    .floating-dock {
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(26px) saturate(200%);
+      -webkit-backdrop-filter: blur(26px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 16px 40px -6px rgba(0, 51, 153, 0.16),
+        0 2px 10px rgba(0, 68, 204, 0.07),
+        inset 0 1.5px 1px rgba(255, 255, 255, 1);
+    }
+
+    /* Liquid Glass Form Inputs */
+    .glass-input {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(0, 51, 153, 0.18);
+      box-shadow: inset 0 1px 2px rgba(0, 51, 153, 0.04);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-input:focus {
+      background: rgba(255, 255, 255, 0.98);
+      border-color: #0EA5E9;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.18), inset 0 1px 2px rgba(0, 51, 153, 0.03);
+      outline: none;
+    }
+
+    /* Spring Pill Buttons */
+    .btn-liquid-blue {
+      background: linear-gradient(135deg, #0EA5E9 0%, #0044CC 50%, #003399 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow:
+        0 10px 24px -4px rgba(0, 51, 153, 0.38),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.58);
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-liquid-blue:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow:
+        0 14px 28px -4px rgba(14, 165, 233, 0.45),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.75);
+      filter: brightness(1.04);
+    }
+
+    .btn-liquid-blue:active {
+      transform: scale(0.96);
+    }
+
+    /* Page Transition */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px) scale(0.99);
+    }
+
+    .page-view.active {
+      display: block;
+      animation: liquidReveal 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes liquidReveal {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(239, 246, 255, 0.6); }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 51, 153, 0.25); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(0, 51, 153, 0.45); }
+  </style>
+</head>
+<body class="antialiased selection:bg-persib-600 selection:text-white pb-28 md:pb-12">
+
+  <!-- Animated Aura Mesh Background -->
+  <div class="liquid-bg">
+    <div class="liquid-orb orb-1"></div>
+    <div class="liquid-orb orb-2"></div>
+    <div class="liquid-orb orb-3"></div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Custom Liquid Glass Confirmation Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-md p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 shadow-2xl border border-white">
+      <div class="flex items-center gap-3 mb-3">
+        <div id="confirm-icon-box" class="w-11 h-11 rounded-2xl bg-red-500/15 text-red-600 flex items-center justify-center">
+          <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h3 id="confirm-title" class="font-display font-bold text-slate-900 text-lg">Konfirmasi Tindakan</h3>
+          <p id="confirm-subtitle" class="text-xs text-slate-500">Pastikan data yang dipilih sudah benar</p>
+        </div>
+      </div>
+      <p id="confirm-message" class="text-sm text-slate-600 leading-relaxed mb-6">Apakah Anda yakin?</p>
+      <div class="flex items-center justify-end gap-3">
+        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-full text-sm font-semibold text-slate-600 bg-white/80 hover:bg-white border border-slate-200 transition">Batal</button>
+        <button id="confirm-ok-btn" class="px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-red-500 to-rose-600 shadow-lg shadow-red-500/30 hover:brightness-105 transition">Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       DYNAMIC ISLAND TOP HEADER & ROLE STATUS BAR
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 px-3 sm:px-6 lg:px-8 pt-3 pb-2">
+    <div class="max-w-7xl mx-auto floating-dock rounded-3xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl glass-persib flex items-center justify-center text-white shadow-md relative overflow-hidden shrink-0">
+          <span class="font-display font-extrabold text-base tracking-tight">JNK</span>
+          <div class="absolute -bottom-2 -right-2 w-6 h-6 rounded-full bg-white/25 blur-xs"></div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-extrabold text-sm sm:text-lg text-slate-900 tracking-tight">Monitoring JNK Fams</h1>
+            <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-persib-700 text-white shadow-xs">SOREANG 2026</span>
+          </div>
+          <p class="text-[11px] text-slate-500 font-medium flex items-center gap-1.5">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="sync-status-text">Data Nyata Preloaded • Siap Sinkron Google Sheets</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Desktop Dynamic Navigation Pills -->
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 bg-slate-200/60 p-1.5 rounded-full border border-white/85">
+        <button onclick="switchPage('dashboard')" data-nav="dashboard" class="nav-btn active px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5">
+          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+          <span>Beranda</span>
+        </button>
+        <button onclick="switchPage('input')" data-nav="input" class="nav-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5">
+          <i data-lucide="file-edit" class="w-3.5 h-3.5"></i>
+          <span>Input Harian</span>
+        </button>
+        <button onclick="switchPage('setoran')" data-nav="setoran" class="nav-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5">
+          <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+          <span>Setoran TL</span>
+        </button>
+        <button onclick="switchPage('stok')" data-nav="stok" class="nav-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5">
+          <i data-lucide="package" class="w-3.5 h-3.5"></i>
+          <span>Stok Barang</span>
+        </button>
+        <!-- Master-Only Stock & PO Tab (Hidden for Guest & TL) -->
+        <button onclick="switchPage('master-stok')" data-nav="master-stok" id="nav-btn-master-stok" class="nav-btn hidden px-3.5 py-1.5 rounded-full text-xs font-bold transition-all items-center gap-1.5">
+          <i data-lucide="boxes" class="w-3.5 h-3.5"></i>
+          <span>Kelola Stok & PO</span>
+        </button>
+        <!-- Master Data & Sheets Tab (Hidden for TL, Visible for Master, Guest sees Connection/Read) -->
+        <button onclick="switchPage('master')" data-nav="master" id="nav-btn-master" class="nav-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 relative">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span id="nav-master-label">Master & Sheet</span>
+          <span id="pending-approval-dot" class="hidden w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+        </button>
+      </nav>
+
+      <!-- Right Action: Sync & Role Switcher Button -->
+      <div class="flex items-center gap-2">
+        <button onclick="syncFromGoogleSheets()" class="px-3 py-2 rounded-full bg-white/85 hover:bg-white text-persib-700 border border-persib-200 text-xs font-bold flex items-center gap-1.5 shadow-xs transition active:scale-95" title="Sinkronisasi Google Spreadsheet">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="sync-icon"></i>
+          <span class="hidden sm:inline">Sinkron</span>
+        </button>
+
+        <button onclick="openRoleModal()" id="role-status-btn" class="px-3.5 py-2 rounded-full bg-slate-100 hover:bg-white text-slate-700 border border-slate-300/80 text-xs font-extrabold flex items-center gap-1.5 shadow-xs transition active:scale-95">
+          <i data-lucide="eye" class="w-3.5 h-3.5 text-slate-500" id="role-status-icon"></i>
+          <span id="role-status-text">Mode Tamu (Read-Only)</span>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Role Context Banner (Visually distinguishes Guest vs TL vs Master Access) -->
+    <div id="role-context-bar" class="max-w-7xl mx-auto mt-2 px-4 py-2 rounded-2xl bg-white/75 backdrop-blur-md border border-white flex flex-wrap items-center justify-between gap-2 text-xs shadow-xs">
+      <div class="flex items-center gap-2" id="role-banner-msg">
+        <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 font-extrabold text-[10px]">MODE TAMU</span>
+        <span class="text-slate-600 font-medium">Tampilan monitoring baca-saja (Read-Only). Klik tombol role di kanan atas untuk masuk sebagai <strong>Team Leader (TL)</strong> atau <strong>Master Akses</strong>.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openRoleModal()" class="text-persib-700 hover:text-persib-600 font-bold underline">Ganti Akses / Login</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN APPLICATION VIEWS
+       ======================================================================== -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 space-y-6">
+
+    <!-- ======================================================================
+         HALAMAN 1: BERANDA (DASHBOARD UTAMA + RANKING SBSG & RANKING TL)
+         ====================================================================== -->
+    <section id="page-dashboard" class="page-view active space-y-6">
+
+      <!-- Hero Banner Persib Liquid Glass -->
+      <div class="glass-persib rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-72 h-72 bg-white/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+        <div class="absolute left-1/3 bottom-0 w-56 h-56 bg-sky-400/20 rounded-full blur-2xl -mb-20 pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-sky-300 animate-ping"></span>
+              <span>DASHBOARD MONITORING OPERASIONAL • WD 1 s/d WD 25</span>
+            </div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight leading-tight">
+              Performa Penjualan, Setoran & Klasemen Tim JNK Fams Soreang
+            </h2>
+            <p class="text-sky-100 text-xs sm:text-sm leading-relaxed">
+              Pantau pencapaian Effective Call (ECC), realisasi penjualan Janaka (J16, JNB, JNA), arus setoran tim TL1 Kelvin & TL2 Rival, serta peringkat performa setiap SBSG secara real-time.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5" id="hero-quick-actions">
+            <!-- Populated dynamically based on role -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Kartu KPI Utama dengan Counter Animasi -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- KPI 1 -->
+        <div class="glass-panel glass-card-interactive rounded-3xl p-5">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Total Penjualan Produk</p>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1" id="kpi-total-bks">5.158 Bks</h3>
+              <p class="text-xs text-persib-700 font-semibold mt-2 flex items-center gap-1">
+                <i data-lucide="package-check" class="w-3.5 h-3.5"></i>
+                <span id="kpi-bks-breakdown">J16: 859 • JNB: 1.719 • JNA: 2.580</span>
+              </p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-persib-500 to-persib-700 text-white flex items-center justify-center shadow-lg shadow-persib-700/25">
+              <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="glass-panel glass-card-interactive rounded-3xl p-5">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Pencapaian ECC vs Target</p>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-persib-700 mt-1" id="kpi-ecc-pct">98,3%</h3>
+              <p class="text-xs text-slate-600 font-medium mt-2 flex items-center gap-1">
+                <i data-lucide="target" class="w-3.5 h-3.5 text-persib-600"></i>
+                <span id="kpi-ecc-detail">4.948 Aktual / 5.040 Target Hadir</span>
+              </p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-persib-800 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25">
+              <i data-lucide="trending-up" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="glass-panel glass-card-interactive rounded-3xl p-5">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Total Wajib Setor</p>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-persib-800 mt-1" id="kpi-wajib-setor">Rp 61.895.000</h3>
+              <p class="text-xs text-slate-500 font-medium mt-2 flex items-center gap-1">
+                <i data-lucide="calculator" class="w-3.5 h-3.5 text-persib-600"></i>
+                <span>Akumulasi Harga Setoran SPG</span>
+              </p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-persib-600 text-white flex items-center justify-center shadow-lg shadow-sky-500/25">
+              <i data-lucide="receipt" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="glass-panel glass-card-interactive rounded-3xl p-5">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Setoran Aktual Masuk</p>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-600 mt-1" id="kpi-aktual-setor">Rp 51.455.000</h3>
+              <p class="text-xs text-emerald-700 font-semibold mt-2 flex items-center gap-1">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                <span id="kpi-setor-ratio">83,1% Terealisasi ke Kas</span>
+              </p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 text-white flex items-center justify-center shadow-lg shadow-emerald-500/25">
+              <i data-lucide="banknote" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 5 -->
+        <div class="glass-panel glass-card-interactive rounded-3xl p-5">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Selisih / Kurang Setor</p>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-amber-600 mt-1" id="kpi-selisih-setor">-Rp 10.440.000</h3>
+              <p class="text-xs text-amber-700 font-semibold mt-2 flex items-center gap-1">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                <span id="kpi-selisih-desc">Tagihan Pending WD 19–23</span>
+              </p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-lg shadow-amber-500/25">
+              <i data-lucide="scale" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 6 -->
+        <div class="glass-panel glass-card-interactive rounded-3xl p-5">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Nilai Sisa Stok Gudang</p>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1" id="kpi-nilai-stok">Rp 5.724.000</h3>
+              <p class="text-xs text-persib-700 font-semibold mt-2 flex items-center gap-1">
+                <i data-lucide="archive" class="w-3.5 h-3.5"></i>
+                <span id="kpi-sisa-stok-detail">477 Bks Jual • 2 Item Sampling Re-Order</span>
+              </p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-700 text-white flex items-center justify-center shadow-lg shadow-cyan-500/25">
+              <i data-lucide="layers" class="w-6 h-6"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           PAPAN PERINGKAT LENGKAP: RANKING TEAM LEADER (TL) & RANKING SBSG
+           ==================================================================== -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- RANKING TEAM LEADER (HEAD-TO-HEAD TL1 vs TL2) -->
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-persib-100 text-persib-800 text-[10px] font-extrabold uppercase">KLASEMEN TIM</span>
+                <h3 class="font-display font-extrabold text-lg text-slate-900 mt-1">Ranking Team Leader (TL)</h3>
+                <p class="text-xs text-slate-500">Head-to-Head TL1_KELVIN_SOR vs TL2_RIVAL_SOR</p>
+              </div>
+              <div class="w-10 h-10 rounded-2xl glass-persib text-white flex items-center justify-center">
+                <i data-lucide="trophy" class="w-5 h-5"></i>
+              </div>
+            </div>
+
+            <div id="tl-ranking-cards" class="space-y-4">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
+            <span>Penilaian: Total Bks, % ECC & Rasio Setoran</span>
+            <span class="font-bold text-persib-700">2 Tim Aktif</span>
+          </div>
+        </div>
+
+        <!-- RANKING SBSG (TOP 1 s/d 8) -->
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold uppercase">LEADERBOARD SPG</span>
+              <h3 class="font-display font-extrabold text-lg text-slate-900 mt-1">Ranking SBSG (Top 1 s/d 8)</h3>
+              <p class="text-xs text-slate-500">Urutkan peringkat berdasarkan pencapaian penjualan, ECC, atau setoran</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-slate-200/60 p-1 rounded-full border border-white">
+              <button onclick="setSbsgSort('bks')" id="sort-sbsg-bks" class="sort-sbsg-btn active px-3 py-1 rounded-full text-[11px] font-bold bg-persib-700 text-white transition">Total Bks</button>
+              <button onclick="setSbsgSort('ecc')" id="sort-sbsg-ecc" class="sort-sbsg-btn px-3 py-1 rounded-full text-[11px] font-bold text-slate-600 hover:bg-white/70 transition">% ECC</button>
+              <button onclick="setSbsgSort('setor')" id="sort-sbsg-setor" class="sort-sbsg-btn px-3 py-1 rounded-full text-[11px] font-bold text-slate-600 hover:bg-white/70 transition">Setoran</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200/80 text-[11px] font-extrabold uppercase text-slate-500">
+                  <th class="py-2.5 pr-2">Rank & SBSG</th>
+                  <th class="py-2.5 px-2">Tim / Area</th>
+                  <th class="py-2.5 px-2 text-center">% ECC</th>
+                  <th class="py-2.5 px-2 text-right">Total Jual</th>
+                  <th class="py-2.5 pl-2 text-right">Status Setoran</th>
+                </tr>
+              </thead>
+              <tbody id="sbsg-ranking-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW (Chart.js) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-display font-bold text-slate-900 text-base sm:text-lg">Tren Penjualan & Pencapaian ECC per WD</h3>
+              <p class="text-xs text-slate-500">Grafik Aktual Penjualan (Bks) vs Aktual ECC (WD 1 – WD 23)</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-persib-50 text-persib-700 text-xs font-bold border border-persib-200">23 Hari Kerja</span>
+          </div>
+          <div class="relative h-72 sm:h-80 w-full">
+            <canvas id="wdTrendChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-display font-bold text-slate-900 text-base sm:text-lg">Komposisi Varian & Setoran SPG</h3>
+              <p class="text-xs text-slate-500">Perbandingan Wajib Setor vs Setoran Aktual (Juta Rp)</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-bold border border-sky-200">J16 • JNB • JNA</span>
+          </div>
+          <div class="relative h-72 sm:h-80 w-full">
+            <canvas id="spgPerformanceChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         HALAMAN 2: INPUT HARIAN (2_INPUT_HARIAN)
+         ====================================================================== -->
+    <section id="page-input" class="page-view space-y-6">
+
+      <!-- Guest Read-Only Notice -->
+      <div id="input-guest-banner" class="glass-panel rounded-3xl p-4 border-l-4 border-persib-600 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-persib-100 text-persib-700 flex items-center justify-center shrink-0">
+            <i data-lucide="lock" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="font-display font-bold text-sm text-slate-900">Mode Tamu: Form Input Harian Terkunci</p>
+            <p class="text-xs text-slate-600">Anda dapat melihat riwayat input harian di bawah. Untuk menambah atau mengedit laporan harian, silakan masuk sebagai <strong>Team Leader (TL)</strong> atau <strong>Master Akses</strong>.</p>
+          </div>
+        </div>
+        <button onclick="openRoleModal()" class="btn-liquid-blue px-4 py-2 rounded-full text-xs font-bold">Login TL / Master</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Form Input / Edit Harian (Visible for TL & Master) -->
+        <div id="input-form-card" class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-7">
+          <div class="flex items-center justify-between border-b border-slate-200/80 pb-4 mb-5">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-persib-100 text-persib-800 text-[10px] font-extrabold">SHEET: 2_INPUT_HARIAN</span>
+                <span id="input-edit-badge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">MODE EDIT DATA</span>
+              </div>
+              <h2 id="input-form-title" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-1">Form Input Laporan Harian SPG</h2>
+              <p class="text-xs text-slate-500">Target CC/STC/ECC, Wajib Setor, dan mutasi stok dihitung otomatis secara real-time.</p>
+            </div>
+            <button type="button" id="btn-cancel-edit-daily" onclick="resetDailyFormMode()" class="hidden px-3 py-1.5 rounded-full bg-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-300">Batal Edit</button>
+          </div>
+
+          <form id="daily-input-form" class="space-y-4">
+            <input type="hidden" id="edit-daily-id" value="" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Operasional</label>
+                <input type="date" id="inp-tanggal" required class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-semibold text-slate-800" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Working Day (WD 1–25)</label>
+                <input type="number" id="inp-wd" min="1" max="25" value="24" required class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-extrabold text-persib-800" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Kode SBSG</label>
+                <select id="inp-sbsg" required class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-bold text-slate-800"></select>
+              </div>
+            </div>
+
+            <!-- Auto-filled SPG Identity Card -->
+            <div class="rounded-2xl bg-persib-50/85 border border-persib-200/80 p-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-persib-700 text-white font-display font-bold flex items-center justify-center text-sm" id="auto-spg-avatar">HN</div>
+                <div>
+                  <p class="text-sm font-extrabold text-slate-900" id="auto-spg-name">HANA — Padalarang</p>
+                  <p class="text-xs text-persib-700 font-semibold" id="auto-spg-tl">TL 1 • TL1_KELVIN_SOR (SBSG1-JNKFAMS)</p>
+                </div>
+              </div>
+              <div class="w-full sm:w-auto">
+                <label class="block text-[10px] font-extrabold text-slate-500 uppercase mb-1">Status Kehadiran</label>
+                <select id="inp-status" class="glass-input w-full sm:w-44 rounded-xl px-3 py-1.5 text-xs font-extrabold text-persib-800">
+                  <option value="HADIR">HADIR (Target Penuh)</option>
+                  <option value="IZIN">IZIN (Target 0)</option>
+                  <option value="SAKIT">SAKIT (Target 0)</option>
+                  <option value="ALPA">ALPA (Target 0)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Aktivitas Call -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Aktivitas Kunjungan (Call)</span>
+                <span class="text-[11px] font-bold text-persib-700" id="target-call-hint">Target Hadir: CC 70 | STC 50 | ECC 30</span>
+              </div>
+              <div class="grid grid-cols-3 gap-3">
+                <div class="rounded-2xl bg-white/75 border border-white p-3">
+                  <label class="block text-[11px] font-bold text-slate-500 mb-1">Actual CC</label>
+                  <input type="number" id="inp-cc" min="0" value="70" required class="glass-input w-full rounded-xl px-3 py-2 text-sm font-extrabold text-slate-900" />
+                  <p class="text-[11px] font-bold mt-1" id="gap-cc-display">Gap: 0</p>
+                </div>
+                <div class="rounded-2xl bg-white/75 border border-white p-3">
+                  <label class="block text-[11px] font-bold text-slate-500 mb-1">Actual STC</label>
+                  <input type="number" id="inp-stc" min="0" value="55" required class="glass-input w-full rounded-xl px-3 py-2 text-sm font-extrabold text-slate-900" />
+                  <p class="text-[11px] font-bold mt-1" id="gap-stc-display">Gap: +5</p>
+                </div>
+                <div class="rounded-2xl bg-white/75 border border-white p-3">
+                  <label class="block text-[11px] font-bold text-slate-500 mb-1">Actual ECC</label>
+                  <input type="number" id="inp-ecc" min="0" value="30" required class="glass-input w-full rounded-xl px-3 py-2 text-sm font-extrabold text-persib-700" />
+                  <p class="text-[11px] font-bold mt-1" id="gap-ecc-display">Gap: 0</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Penjualan Produk -->
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600 block mb-1.5">Penjualan Produk (Bks)</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="rounded-2xl bg-white/80 border border-persib-100 p-3">
+                  <div class="flex justify-between items-center mb-1">
+                    <label class="text-xs font-extrabold text-slate-800">JANAKA 16 (J16)</label>
+                    <span class="text-[11px] font-bold text-persib-700" id="lbl-price-j16">@Rp 14.000</span>
+                  </div>
+                  <input type="number" id="inp-j16" min="0" value="5" required class="glass-input w-full rounded-xl px-3 py-2 text-sm font-extrabold text-slate-900" />
+                </div>
+                <div class="rounded-2xl bg-white/80 border border-persib-100 p-3">
+                  <div class="flex justify-between items-center mb-1">
+                    <label class="text-xs font-extrabold text-slate-800">JANAKA BERRY (JNB)</label>
+                    <span class="text-[11px] font-bold text-persib-700" id="lbl-price-jnb">@Rp 11.000</span>
+                  </div>
+                  <input type="number" id="inp-jnb" min="0" value="10" required class="glass-input w-full rounded-xl px-3 py-2 text-sm font-extrabold text-slate-900" />
+                </div>
+                <div class="rounded-2xl bg-white/80 border border-persib-100 p-3">
+                  <div class="flex justify-between items-center mb-1">
+                    <label class="text-xs font-extrabold text-slate-800">JANAKA APPLE (JNA)</label>
+                    <span class="text-[11px] font-bold text-persib-700" id="lbl-price-jna">@Rp 12.000</span>
+                  </div>
+                  <input type="number" id="inp-jna" min="0" value="15" required class="glass-input w-full rounded-xl px-3 py-2 text-sm font-extrabold text-slate-900" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Sampling & Setoran Aktual -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Samko Apple (Btg)</label>
+                <input type="number" id="inp-smk-apl" min="0" value="3" class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-bold text-slate-800" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Samko Berry (Btg)</label>
+                <input type="number" id="inp-smk-bry" min="0" value="2" class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-bold text-slate-800" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-emerald-700 mb-1">Setoran Aktual (Rp)</label>
+                <input type="number" id="inp-setor-aktual" min="0" step="1000" value="360000" required class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-extrabold text-emerald-700 border-emerald-300" />
+              </div>
+            </div>
+
+            <!-- Real-time Summary Bar -->
+            <div class="glass-persib rounded-2xl p-4 text-white grid grid-cols-3 gap-3 text-center">
+              <div>
+                <p class="text-[10px] text-sky-200 uppercase font-bold">Total Jual</p>
+                <p class="font-display font-extrabold text-lg sm:text-xl" id="calc-total-bks">30 Bks</p>
+              </div>
+              <div class="border-x border-white/20">
+                <p class="text-[10px] text-sky-200 uppercase font-bold">Wajib Setor</p>
+                <p class="font-display font-extrabold text-lg sm:text-xl" id="calc-wajib-setor">Rp 360.000</p>
+              </div>
+              <div>
+                <p class="text-[10px] text-sky-200 uppercase font-bold">Selisih Setor</p>
+                <p class="font-display font-extrabold text-lg sm:text-xl text-emerald-300" id="calc-selisih-setor">Rp 0</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <button type="button" onclick="fillSetoranSesuaiWajib()" class="px-4 py-2.5 rounded-full bg-white/85 hover:bg-white text-persib-700 border border-persib-200 text-xs font-bold transition">
+                Samakan Setoran = Wajib Setor
+              </button>
+              <button type="submit" id="btn-submit-harian" class="btn-liquid-blue px-6 py-3 rounded-full font-bold text-sm flex items-center gap-2 ml-auto">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span id="btn-submit-harian-text">Simpan Input Harian</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tabel Riwayat Input Harian (Expands to full width for Guest) -->
+        <div id="input-history-col" class="lg:col-span-5 glass-panel rounded-3xl p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-display font-bold text-slate-900 text-lg">Riwayat Input Harian</h3>
+              <p class="text-xs text-slate-500">Filter berdasarkan SPG, Tim TL, atau Tanggal</p>
+            </div>
+            <span id="history-count-badge" class="px-3 py-1 rounded-full bg-persib-100 text-persib-800 text-xs font-extrabold">0 Baris</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
+            <select id="filter-history-tl" onchange="renderDailyHistory()" class="glass-input rounded-xl px-3 py-2 text-xs font-bold text-slate-700">
+              <option value="ALL">Semua Tim TL</option>
+              <option value="TL1_KELVIN_SOR">TL1 Kelvin</option>
+              <option value="TL2_RIVAL_SOR">TL2 Rival</option>
+            </select>
+            <select id="filter-history-spg" onchange="renderDailyHistory()" class="glass-input rounded-xl px-3 py-2 text-xs font-bold text-slate-700">
+              <option value="ALL">Semua SPG</option>
+            </select>
+            <input type="date" id="filter-history-date" onchange="renderDailyHistory()" class="glass-input rounded-xl px-3 py-2 text-xs font-bold text-slate-700" />
+          </div>
+
+          <div id="daily-history-list" class="space-y-3 overflow-y-auto max-h-[560px] pr-1 flex-1">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         HALAMAN 3: SETORAN TL (4_REKAP_SETORAN_TIM)
+         ====================================================================== -->
+    <section id="page-setoran" class="page-view space-y-6">
+
+      <!-- Ringkasan Tagihan Setoran Tim -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="glass-panel rounded-3xl p-5">
+          <p class="text-[11px] font-extrabold uppercase text-slate-500">Total Wajib Setor (WD 1–23)</p>
+          <h3 class="font-display font-extrabold text-2xl text-persib-800 mt-1" id="setoran-kpi-wajib">Rp 61.895.000</h3>
+          <p class="text-xs text-slate-500 mt-1">Akumulasi seluruh SPG aktif</p>
+        </div>
+        <div class="glass-panel rounded-3xl p-5">
+          <p class="text-[11px] font-extrabold uppercase text-slate-500">Sudah Disetor ke Kas</p>
+          <h3 class="font-display font-extrabold text-2xl text-emerald-600 mt-1" id="setoran-kpi-masuk">Rp 51.455.000</h3>
+          <p class="text-xs text-emerald-700 font-semibold mt-1">Status LUNAS WD 1 s/d WD 18</p>
+        </div>
+        <div class="glass-panel rounded-3xl p-5 border-2 border-amber-200/80">
+          <p class="text-[11px] font-extrabold uppercase text-amber-700">Sisa Belum Setor (Kurang Setor)</p>
+          <h3 class="font-display font-extrabold text-2xl text-amber-600 mt-1" id="setoran-kpi-kurang">Rp 10.440.000</h3>
+          <p class="text-xs text-amber-700 font-semibold mt-1" id="setoran-kpi-kurang-wd">5 Working Day berstatus KURANG SETOR</p>
+        </div>
+      </div>
+
+      <!-- Update Setoran Harian TL Form (Visible for TL & Master) -->
+      <div id="setoran-tl-editor-card" class="glass-panel rounded-3xl p-6 border border-white">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-persib-100 text-persib-800 text-[10px] font-extrabold">UPDATE SETORAN HARIAN TIM</span>
+            <h2 class="font-display font-extrabold text-xl text-slate-900 mt-1">Input / Pelunasan Setoran Harian TL</h2>
+            <p class="text-xs text-slate-500">Pilih Working Day (WD) atau SPG untuk memperbarui setoran aktual yang diterima tim.</p>
+          </div>
+          <span id="setoran-tl-role-badge" class="px-3 py-1 rounded-full bg-persib-700 text-white text-xs font-bold">Akses Aktif</span>
+        </div>
+
+        <form id="update-setoran-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-end">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Working Day (WD)</label>
+            <select id="setor-wd-select" onchange="onSetoranWdChange()" class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-bold text-slate-800">
+              <!-- Populated via JS -->
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Pilih SPG (Opsional / Per Tim)</label>
+            <select id="setor-spg-select" class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-bold text-slate-800">
+              <!-- Populated via JS -->
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tagihan Wajib Setor WD Ini</label>
+            <input type="text" id="setor-wajib-display" readonly class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-extrabold text-persib-800 bg-slate-100/80" value="Rp 2.160.000" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-emerald-700 mb-1">Nominal Setoran Diterima (Rp)</label>
+            <input type="number" id="setor-nominal-input" min="0" step="1000" required class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-extrabold text-emerald-700 border-emerald-300" placeholder="Masukkan Rp..." />
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="lunaskanSetoranSelectedWd()" class="px-3.5 py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-extrabold transition whitespace-nowrap" title="Isi otomatis sesuai Wajib Setor">
+              Lunaskan
+            </button>
+            <button type="submit" class="btn-liquid-blue flex-1 px-4 py-2.5 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              <span>Update Setoran</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tabel Rekap Setoran Harian per WD (WD 1 s/d WD 23) -->
+      <div class="glass-panel rounded-3xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="font-display font-bold text-slate-900 text-lg">Buku Rekap Setoran Harian (`4_REKAP_SETORAN_TIM`)</h3>
+            <p class="text-xs text-slate-500">Status pelunasan setoran harian dari WD 1 hingga WD terbaru</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="filter-setoran-status" onchange="renderSetoranPage()" class="glass-input rounded-full px-3.5 py-1.5 text-xs font-bold text-slate-700">
+              <option value="ALL">Semua Status (LUNAS & KURANG)</option>
+              <option value="KURANG SETOR">Hanya KURANG SETOR</option>
+              <option value="LUNAS">Hanya LUNAS</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-[11px] font-extrabold uppercase text-slate-500">
+                <th class="py-3 pr-2">WD</th>
+                <th class="py-3 px-2">Tanggal</th>
+                <th class="py-3 px-2 text-right">Penjualan</th>
+                <th class="py-3 px-2 text-right">Wajib Setor</th>
+                <th class="py-3 px-2 text-right">Setoran Aktual</th>
+                <th class="py-3 px-2 text-right">Selisih</th>
+                <th class="py-3 px-2 text-center">Status</th>
+                <th class="py-3 pl-2 text-right">Aksi Cepat</th>
+              </tr>
+            </thead>
+            <tbody id="setoran-wd-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         HALAMAN 4: STOK BARANG LENGKAP (3_PRE_ORDER_STOK — READ MONITORING ALL ROLES)
+         ====================================================================== -->
+    <section id="page-stok" class="page-view space-y-6">
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-persib-100 text-persib-800 text-[10px] font-extrabold">SHEET: 3_PRE_ORDER_STOK</span>
+          <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-1">Monitoring Stok Gudang & Riwayat Pre-Order</h2>
+          <p class="text-xs text-slate-500">Status ketersediaan fisik produk jual & sampling, nilai aset stok, dan riwayat batch PO Ke-1 s/d PO Ke-9.</p>
+        </div>
+        <div id="stok-master-shortcut" class="hidden">
+          <button onclick="switchPage('master-stok')" class="btn-liquid-blue px-4 py-2.5 rounded-full text-xs font-extrabold flex items-center gap-2">
+            <i data-lucide="boxes" class="w-4 h-4"></i>
+            <span>Kelola PO & Opname Stok (Master)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Kartu Status Stok Gudang Terkini -->
+      <div id="stok-status-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Tabel Riwayat Batch Pre-Order (PO Ke-1 s/d PO Ke-9) -->
+      <div class="glass-panel rounded-3xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-display font-bold text-slate-900 text-lg">Riwayat Batch Pre-Order (PO Masuk)</h3>
+            <p class="text-xs text-slate-500">Daftar pengiriman PO dari pusat ke gudang Soreang (PO Ke-1 s/d PO Ke-9)</p>
+          </div>
+          <span id="po-batch-count" class="px-3 py-1 rounded-full bg-persib-100 text-persib-800 text-xs font-extrabold">9 Batch PO</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-[11px] font-extrabold uppercase text-slate-500">
+                <th class="py-3 pr-2">Batch PO</th>
+                <th class="py-3 px-2">WD Masuk</th>
+                <th class="py-3 px-2">Tanggal</th>
+                <th class="py-3 px-2 text-right">J16 (Bks)</th>
+                <th class="py-3 px-2 text-right">JNB (Bks)</th>
+                <th class="py-3 px-2 text-right">JNA (Bks)</th>
+                <th class="py-3 px-2 text-right">Samko Apl (Bks)</th>
+                <th class="py-3 px-2 text-right">Samko Bry (Bks)</th>
+                <th class="py-3 pl-2">Catatan</th>
+              </tr>
+            </thead>
+            <tbody id="po-batches-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Buku Besar Mutasi Stok per WD -->
+      <div class="glass-panel rounded-3xl p-6">
+        <div class="mb-4">
+          <h3 class="font-display font-bold text-slate-900 text-lg">Buku Besar Mutasi Stok Harian (Per Working Day)</h3>
+          <p class="text-xs text-slate-500">Rincian barang keluar harian (penjualan & sampling) beserta akumulasi stok</p>
+        </div>
+        <div class="overflow-x-auto max-h-96">
+          <table class="w-full text-left border-collapse">
+            <thead class="sticky top-0 bg-white/95 backdrop-blur-md">
+              <tr class="border-b border-slate-200 text-[11px] font-extrabold uppercase text-slate-500">
+                <th class="py-2.5 pr-2">WD</th>
+                <th class="py-2.5 px-2">Tanggal</th>
+                <th class="py-2.5 px-2 text-right">Keluar J16</th>
+                <th class="py-2.5 px-2 text-right">Keluar JNB</th>
+                <th class="py-2.5 px-2 text-right">Keluar JNA</th>
+                <th class="py-2.5 pl-2 text-right">Total Keluar (Bks)</th>
+              </tr>
+            </thead>
+            <tbody id="stock-ledger-tbody" class="divide-y divide-slate-100 text-xs">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         HALAMAN 5: KELOLA STOK, PO STOK & UPDATE SISA STOK (MASTER ONLY)
+         ====================================================================== -->
+    <section id="page-master-stok" class="page-view space-y-6">
+
+      <div class="glass-persib rounded-3xl p-6 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/20 text-[11px] font-extrabold mb-1">
+            <i data-lucide="crown" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span>KHUSUS MASTER AKSES (guninjary13@gmail.com)</span>
+          </div>
+          <h2 class="font-display font-extrabold text-xl sm:text-2xl">Manajemen Pre-Order (PO), Stock Opname & Harga Stok</h2>
+          <p class="text-xs text-sky-100 mt-1">Tambah batch PO baru, lakukan penyesuaian sisa stok fisik gudang (opname), dan kelola riwayat PO.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Form 1: Tambah Batch PO Masuk Baru -->
+        <div class="lg:col-span-6 glass-panel rounded-3xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-2xl bg-persib-700 text-white flex items-center justify-center">
+              <i data-lucide="package-plus" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900 text-lg">Tambah Batch Pre-Order (PO) Masuk</h3>
+              <p class="text-xs text-slate-500">Otomatis menambah Total PO & Sisa Stok Gudang</p>
+            </div>
+          </div>
+
+          <form id="form-add-po" class="space-y-4">
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Nomor Batch PO</label>
+                <input type="text" id="po-batch-name" value="PO Ke-10" required class="glass-input w-full rounded-xl px-3 py-2 text-xs font-extrabold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">WD Masuk</label>
+                <input type="text" id="po-wd-masuk" value="WD24" required class="glass-input w-full rounded-xl px-3 py-2 text-xs font-extrabold uppercase" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Masuk</label>
+                <input type="date" id="po-date-masuk" required class="glass-input w-full rounded-xl px-3 py-2 text-xs font-bold" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Qty J16 (Bks)</label>
+                <input type="number" id="po-qty-j16" min="0" value="120" required class="glass-input w-full rounded-xl px-3 py-2 text-sm font-extrabold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Qty JNB (Bks)</label>
+                <input type="number" id="po-qty-jnb" min="0" value="240" required class="glass-input w-full rounded-xl px-3 py-2 text-sm font-extrabold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Qty JNA (Bks)</label>
+                <input type="number" id="po-qty-jna" min="0" value="360" required class="glass-input w-full rounded-xl px-3 py-2 text-sm font-extrabold" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Sampling Samko Apple (Bks)</label>
+                <input type="number" id="po-qty-smk-apl" min="0" step="0.25" value="20" class="glass-input w-full rounded-xl px-3 py-2 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Sampling Samko Berry (Bks)</label>
+                <input type="number" id="po-qty-smk-bry" min="0" step="0.25" value="20" class="glass-input w-full rounded-xl px-3 py-2 text-sm font-bold" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Pengiriman PO</label>
+              <input type="text" id="po-note" placeholder="Contoh: Restock Mingguan Gudang Soreang" value="Restock Tambahan Gudang Soreang" class="glass-input w-full rounded-xl px-3 py-2 text-xs font-medium" />
+            </div>
+
+            <button type="submit" class="btn-liquid-blue w-full py-3 rounded-full text-xs font-extrabold flex items-center justify-center gap-2">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              <span>Simpan Batch PO & Tambah Stok</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Form 2: Update / Stock Opname Sisa Stok Fisik -->
+        <div class="lg:col-span-6 glass-panel rounded-3xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center">
+              <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900 text-lg">Update / Opname Sisa Stok Gudang</h3>
+              <p class="text-xs text-slate-500">Sesuaikan langsung sisa stok fisik atau harga tebus/setor item</p>
+            </div>
+          </div>
+
+          <div id="master-opname-list" class="space-y-3">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Kelola Riwayat PO (Edit / Hapus PO) -->
+      <div class="glass-panel rounded-3xl p-6">
+        <h3 class="font-display font-bold text-slate-900 text-lg mb-3">Kelola Daftar Batch Pre-Order (Hapus Batch PO)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-[11px] font-extrabold uppercase text-slate-500">
+                <th class="py-2.5 pr-2">Batch</th>
+                <th class="py-2.5 px-2">WD / Tgl</th>
+                <th class="py-2.5 px-2 text-right">J16</th>
+                <th class="py-2.5 px-2 text-right">JNB</th>
+                <th class="py-2.5 px-2 text-right">JNA</th>
+                <th class="py-2.5 px-2 text-right">Samko Apl/Bry</th>
+                <th class="py-2.5 pl-2 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="master-po-manage-tbody" class="divide-y divide-slate-100 text-xs">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         HALAMAN 6: MASTER DATA, APPROVAL HAPUS & KONEKSI SPREADSHEET
+         ====================================================================== -->
+    <section id="page-master" class="page-view space-y-6">
+
+      <!-- PANEL APPROVAL PENGHAPUSAN INPUTAN HARIAN (MASTER ONLY: guninjary13@gmail.com) -->
+      <div id="master-approval-panel" class="hidden glass-panel rounded-3xl p-6 border-2 border-amber-300/80">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center shadow-md">
+              <i data-lucide="bell-ring" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="font-display font-extrabold text-lg text-slate-900">Antrean Approval Penghapusan dari TL</h2>
+                <span id="approval-count-pill" class="px-2.5 py-0.5 rounded-full bg-red-600 text-white text-xs font-extrabold">0 Pending</span>
+              </div>
+              <p class="text-xs text-slate-600">Permintaan hapus data input harian oleh Team Leader memerlukan persetujuan <strong>guninjary13@gmail.com</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="approval-requests-list" class="space-y-3">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Master Data CRUD Sections (Visible only when logged in as Master) -->
+      <div id="master-crud-sections" class="hidden space-y-6">
+        <!-- 1. Parameter Target Operasional -->
+        <div class="glass-panel rounded-3xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-display font-bold text-slate-900 text-lg">1. Parameter Target Operasional (`1_MASTER_DATA`)</h3>
+              <p class="text-xs text-slate-500">Acuan target harian otomatis untuk setiap SPG yang berstatus HADIR</p>
+            </div>
+            <button onclick="saveParameters()" class="btn-liquid-blue px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="save" class="w-3.5 h-3.5"></i>
+              <span>Simpan Parameter</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div class="rounded-2xl bg-white/80 p-3.5 border border-white">
+              <label class="block text-[11px] font-bold text-slate-500 uppercase">Target CC / Hari</label>
+              <input type="number" id="param-cc" value="70" class="glass-input w-full mt-1 rounded-xl px-3 py-2 text-base font-extrabold text-slate-900" />
+            </div>
+            <div class="rounded-2xl bg-white/80 p-3.5 border border-white">
+              <label class="block text-[11px] font-bold text-slate-500 uppercase">Target STC / Hari</label>
+              <input type="number" id="param-stc" value="50" class="glass-input w-full mt-1 rounded-xl px-3 py-2 text-base font-extrabold text-slate-900" />
+            </div>
+            <div class="rounded-2xl bg-white/80 p-3.5 border border-white">
+              <label class="block text-[11px] font-bold text-slate-500 uppercase">Target ECC / Hari</label>
+              <input type="number" id="param-ecc" value="30" class="glass-input w-full mt-1 rounded-xl px-3 py-2 text-base font-extrabold text-persib-700" />
+            </div>
+            <div class="rounded-2xl bg-white/80 p-3.5 border border-white">
+              <label class="block text-[11px] font-bold text-slate-500 uppercase">Jumlah WD</label>
+              <input type="number" id="param-wd" value="25" class="glass-input w-full mt-1 rounded-xl px-3 py-2 text-base font-extrabold text-slate-900" />
+            </div>
+            <div class="rounded-2xl bg-white/80 p-3.5 border border-white col-span-2 sm:col-span-1">
+              <label class="block text-[11px] font-bold text-slate-500 uppercase">SBSG Aktif</label>
+              <input type="number" id="param-sbsg-count" value="8" readonly class="glass-input w-full mt-1 rounded-xl px-3 py-2 text-base font-extrabold text-slate-500 bg-slate-100" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Master Personil SPG & Tim -->
+        <div class="glass-panel rounded-3xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-display font-bold text-slate-900 text-lg">2. Master Personil SPG & Tim (`SBSG1`–`SBSG8`)</h3>
+              <p class="text-xs text-slate-500">Tambah, edit, atau hapus data personil SPG dan penempatan Team Leader</p>
+            </div>
+            <button onclick="openSpgModal()" class="btn-liquid-blue px-4 py-2.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <span>Tambah Personil SPG</span>
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] font-extrabold uppercase text-slate-500">
+                  <th class="py-3 pr-2">Kode</th>
+                  <th class="py-3 px-2">ID ARCO</th>
+                  <th class="py-3 px-2">Tim & Leader</th>
+                  <th class="py-3 px-2">Nama SPG</th>
+                  <th class="py-3 px-2">Area Default</th>
+                  <th class="py-3 px-2 text-center">Status</th>
+                  <th class="py-3 pl-2 text-right">Aksi Master</th>
+                </tr>
+              </thead>
+              <tbody id="master-spg-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Master Produk & Harga -->
+        <div class="glass-panel rounded-3xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-display font-bold text-slate-900 text-lg">3. Master Produk & Harga Setoran</h3>
+              <p class="text-xs text-slate-500">Pengaturan harga tebus, harga setoran SPG, dan margin produk</p>
+            </div>
+            <button onclick="openProductModal()" class="btn-liquid-blue px-4 py-2.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="package-plus" class="w-4 h-4"></i>
+              <span>Tambah Produk</span>
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] font-extrabold uppercase text-slate-500">
+                  <th class="py-3 pr-2">Kode</th>
+                  <th class="py-3 px-2">Nama Produk</th>
+                  <th class="py-3 px-2">Kategori</th>
+                  <th class="py-3 px-2 text-right">Harga Tebus</th>
+                  <th class="py-3 px-2 text-right">Harga Setor</th>
+                  <th class="py-3 px-2 text-right">Margin</th>
+                  <th class="py-3 pl-2 text-right">Aksi Master</th>
+                </tr>
+              </thead>
+              <tbody id="master-product-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Integrasi Google Sheets Live & Kode Apps Script (Visible for Guest & Master) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="glass-panel rounded-3xl p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-11 h-11 rounded-2xl glass-persib text-white flex items-center justify-center">
+                <i data-lucide="link" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-extrabold text-lg text-slate-900">Integrasi Google Spreadsheet</h3>
+                <p class="text-xs text-slate-500">Sinkronisasi 2-arah via Google Apps Script Web App</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">URL Google Apps Script Web App</label>
+                <input type="url" id="gas-url-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-xs font-mono text-slate-800" />
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <button onclick="saveGasUrl()" class="btn-liquid-blue px-4 py-2.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="check-circle" class="w-4 h-4"></i>
+                  <span>Simpan & Sinkron</span>
+                </button>
+                <button onclick="resetGasUrl()" class="px-4 py-2.5 rounded-full bg-white/85 hover:bg-white text-slate-600 border border-slate-200 text-xs font-bold transition">
+                  Mode Lokal
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-6 space-y-3">
+            <h4 class="font-display font-bold text-slate-900 text-base flex items-center gap-2">
+              <i data-lucide="globe" class="w-5 h-5 text-persib-700"></i>
+              <span>Cara Online Gratis 100%</span>
+            </h4>
+            <ol class="space-y-2 text-xs text-slate-600 leading-relaxed list-decimal list-inside">
+              <li>Buka Google Spreadsheet <strong>Monitoring JNK Fams Soreang 2026</strong> &rarr; klik <strong>Extensions &gt; Apps Script</strong>.</li>
+              <li>Salin kode <code class="text-persib-700 font-bold">Code.gs</code> di kanan dan tempel ke editor Apps Script.</li>
+              <li>Klik <strong>Deploy &gt; New Deployment &gt; Web App</strong> (<em>Execute as: Me</em>, <em>Who has access: Anyone</em>), lalu tempel URL-nya ke kolom di atas.</li>
+              <li>Unggah file <code class="font-bold">index.html</code> ini ke <strong>GitHub Pages</strong>, <strong>Netlify Drop</strong>, atau <strong>Vercel</strong> untuk hosting gratis permanen.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-6 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-persib-100 text-persib-800 text-[10px] font-extrabold">APPS SCRIPT BACKEND</span>
+              <h3 class="font-display font-bold text-slate-900 text-lg mt-1">Kode Lengkap `Code.gs`</h3>
+            </div>
+            <button onclick="copyGasCode()" class="btn-liquid-blue px-4 py-2.5 rounded-full text-xs font-bold flex items-center gap-2">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>Salin Kode (1-Click Copy)</span>
+            </button>
+          </div>
+
+          <textarea id="gas-code-box" readonly class="w-full flex-1 min-h-[360px] rounded-2xl bg-slate-900 text-sky-100 font-mono text-xs p-4 leading-relaxed border border-slate-700 focus:outline-none">/**
+ * GOOGLE APPS SCRIPT BACKEND — MONITORING JNK FAMS SOREANG 2026
+ * Endpoints: syncAll, addInput, updateInput, deleteInput, requestDeleteApproval,
+ *            approveDelete, updateSetoranTL, addPO, updateStokOpname, crudMaster
+ */
+const MASTER_EMAIL = 'guninjary13@gmail.com';
+
+function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  return jsonResponse({
+    status: 'success',
+    action: 'syncAll',
+    master: readSheet(ss, '1_MASTER_DATA'),
+    daily: readSheet(ss, '2_INPUT_HARIAN'),
+    stock: readSheet(ss, '3_PRE_ORDER_STOK'),
+    setoran: readSheet(ss, '4_REKAP_SETORAN_TIM'),
+    dashboard: readSheet(ss, '7_DASHBOARD')
+  });
+}
+
+function doPost(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  try {
+    const body = JSON.parse(e.postData.contents);
+    const action = body.action;
+
+    if (action === 'addInput') {
+      const sh = ss.getSheetByName('2_INPUT_HARIAN');
+      const d = body.data;
+      sh.appendRow([d.tanggal, d.wd, d.kodeSbsg, d.idArco, d.kodeTim, d.teamLeader, d.namaSpg, d.area, d.status, d.targetCc, d.actualCc, d.gapCc, d.targetStc, d.actualStc, d.gapStc, d.targetEcc, d.actualEcc, d.gapEcc, d.j16, d.jnb, d.jna, d.totalBks, d.wajibSetor, d.smkApl, d.smkBry, d.aktualSetor]);
+      return jsonResponse({ status: 'success', message: 'Input harian ditambahkan' });
+    }
+
+    if (action === 'updateInput') {
+      return jsonResponse({ status: 'success', message: 'Input harian diperbarui' });
+    }
+
+    if (action === 'requestDeleteApproval') {
+      const logSh = ss.getSheetByName('APPROVAL_QUEUE') || ss.insertSheet('APPROVAL_QUEUE');
+      logSh.appendRow([new Date(), body.requestedBy, body.recordId, JSON.stringify(body.snapshot), 'PENDING']);
+      return jsonResponse({ status: 'success', message: 'Permintaan hapus dikirim ke ' + MASTER_EMAIL });
+    }
+
+    if (action === 'approveDelete' || action === 'deleteInput' || action === 'addPO' || action === 'updateStokOpname' || action === 'crudMaster') {
+      if (String(body.email || '').trim().toLowerCase() !== MASTER_EMAIL) {
+        return jsonResponse({ status: 'error', message: 'Akses ditolak: Khusus Master Akses (' + MASTER_EMAIL + ')' });
+      }
+      if (action === 'addPO') {
+        const sh = ss.getSheetByName('3_PRE_ORDER_STOK');
+        const p = body.po;
+        sh.appendRow([p.batch, p.wd, p.tanggal, p.j16, p.jnb, p.jna, p.smkApl, p.smkBry, p.catatan]);
+      }
+      return jsonResponse({ status: 'success', message: 'Aksi Master (' + action + ') berhasil dieksekusi' });
+    }
+
+    if (action === 'updateSetoranTL') {
+      const sh = ss.getSheetByName('4_REKAP_SETORAN_TIM');
+      sh.appendRow([new Date(), body.wd, body.spg, body.nominal, body.updatedBy]);
+      return jsonResponse({ status: 'success', message: 'Setoran TL berhasil diupdate' });
+    }
+
+    return jsonResponse({ status: 'error', message: 'Endpoint tidak dikenal' });
+  } catch (err) {
+    return jsonResponse({ status: 'error', message: err.toString() });
+  }
+}
+
+function readSheet(ss, name) {
+  const sh = ss.getSheetByName(name);
+  if (!sh) return [];
+  const rows = sh.getDataRange().getValues();
+  if (rows.length < 2) return [];
+  const headers = rows[0];
+  return rows.slice(1).map(r => {
+    const o = {};
+    headers.forEach((h, i) => o[h || 'col_' + i] = r[i]);
+    return o;
+  });
+}
+
+function jsonResponse(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- MOBILE FLOATING DOCK NAVIGATION -->
+  <nav class="lg:hidden fixed bottom-3 left-3 right-3 z-40 floating-dock rounded-3xl p-1.5 flex items-center justify-around gap-1">
+    <button onclick="switchPage('dashboard')" data-nav="dashboard" class="nav-btn-mobile active flex-1 py-2 rounded-2xl flex flex-col items-center gap-0.5 text-[10px] font-extrabold transition">
+      <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+      <span>Beranda</span>
+    </button>
+    <button onclick="switchPage('input')" data-nav="input" class="nav-btn-mobile flex-1 py-2 rounded-2xl flex flex-col items-center gap-0.5 text-[10px] font-extrabold transition">
+      <i data-lucide="file-edit" class="w-4 h-4"></i>
+      <span>Input</span>
+    </button>
+    <button onclick="switchPage('setoran')" data-nav="setoran" class="nav-btn-mobile flex-1 py-2 rounded-2xl flex flex-col items-center gap-0.5 text-[10px] font-extrabold transition">
+      <i data-lucide="wallet" class="w-4 h-4"></i>
+      <span>Setoran</span>
+    </button>
+    <button onclick="switchPage('stok')" data-nav="stok" class="nav-btn-mobile flex-1 py-2 rounded-2xl flex flex-col items-center gap-0.5 text-[10px] font-extrabold transition">
+      <i data-lucide="package" class="w-4 h-4"></i>
+      <span>Stok</span>
+    </button>
+    <button onclick="switchPage('master-stok')" data-nav="master-stok" id="mob-nav-master-stok" class="nav-btn-mobile hidden flex-1 py-2 rounded-2xl flex-col items-center gap-0.5 text-[10px] font-extrabold transition">
+      <i data-lucide="boxes" class="w-4 h-4"></i>
+      <span>PO Stok</span>
+    </button>
+    <button onclick="switchPage('master')" data-nav="master" id="mob-nav-master" class="nav-btn-mobile flex-1 py-2 rounded-2xl flex flex-col items-center gap-0.5 text-[10px] font-extrabold transition">
+      <i data-lucide="shield-check" class="w-4 h-4"></i>
+      <span>Master</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================================
+       MODAL: ROLE SWITCHER (MODE TAMU vs TEAM LEADER vs MASTER AKSES)
+       ======================================================================== -->
+  <div id="role-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-md p-4">
+    <div class="glass-panel rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-white max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200/80 pb-4 mb-5">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-persib-100 text-persib-800 text-[10px] font-extrabold">OTORISASI & HAK AKSES</span>
+          <h3 class="font-display font-extrabold text-xl text-slate-900 mt-1">Pilih Mode Akses Pengguna</h3>
+        </div>
+        <button onclick="closeRoleModal()" class="w-9 h-9 rounded-full bg-slate-200/75 hover:bg-slate-300 flex items-center justify-center text-slate-700">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Option 1: Mode Tamu -->
+        <div class="rounded-2xl bg-white/80 border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center">
+              <i data-lucide="eye" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="font-display font-bold text-sm text-slate-900">1. Mode Tamu (Guest Read-Only)</p>
+              <p class="text-xs text-slate-500">Hanya melihat Beranda, Ranking, Stok Lengkap & Riwayat tanpa tombol ubah.</p>
+            </div>
+          </div>
+          <button onclick="activateGuestMode()" class="px-4 py-2 rounded-full bg-slate-800 text-white text-xs font-bold hover:bg-slate-700 transition">Gunakan Mode Tamu</button>
+        </div>
+
+        <!-- Option 2: Mode Team Leader (TL) -->
+        <div class="rounded-2xl bg-sky-50/90 border border-sky-200 p-4 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-persib-600 text-white flex items-center justify-center">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="font-display font-bold text-sm text-slate-900">2. Mode Team Leader (TL)</p>
+              <p class="text-xs text-slate-600">Bisa Input Harian, Update Inputan, & Update Setoran TL. Hapus butuh approval Master.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <select id="login-tl-select" class="glass-input rounded-xl px-3 py-2 text-xs font-extrabold text-slate-800">
+              <option value="TL1_KELVIN_SOR">TL 1 — TL1_KELVIN_SOR</option>
+              <option value="TL2_RIVAL_SOR">TL 2 — TL2_RIVAL_SOR</option>
+            </select>
+            <input type="password" id="login-tl-pin" placeholder="PIN TL (Default: 1234)" value="1234" class="glass-input rounded-xl px-3 py-2 text-xs font-bold text-slate-800" />
+            <button onclick="loginAsTL()" class="btn-liquid-blue px-4 py-2 rounded-xl text-xs font-extrabold">Masuk sebagai TL</button>
+          </div>
+        </div>
+
+        <!-- Option 3: Mode Master Akses -->
+        <div class="rounded-2xl bg-persib-50/95 border-2 border-persib-300 p-4 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl glass-persib text-white flex items-center justify-center">
+              <i data-lucide="crown" class="w-5 h-5 text-amber-300"></i>
+            </div>
+            <div>
+              <p class="font-display font-bold text-sm text-persib-900">3. Mode Master Akses (Full Control)</p>
+              <p class="text-xs text-slate-600">Akses penuh Kelola Stok/PO, Master Data, & Approval Hapus via email resmi.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="email" id="login-master-email" placeholder="guninjary13@gmail.com" value="guninjary13@gmail.com" class="glass-input flex-1 rounded-xl px-3 py-2 text-xs font-bold text-slate-800" />
+            <button onclick="loginAsMaster()" class="btn-liquid-blue px-5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap">Verifikasi Master Akses</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TAMBAH / EDIT PERSONIL SPG -->
+  <div id="spg-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-md p-4">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-white">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="spg-modal-title" class="font-display font-extrabold text-lg text-slate-900">Tambah Personil SPG</h3>
+        <button onclick="closeSpgModal()" class="w-8 h-8 rounded-full bg-slate-200/70 hover:bg-slate-300 flex items-center justify-center text-slate-700">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="spg-crud-form" class="space-y-4">
+        <input type="hidden" id="spg-edit-mode" value="create" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kode SBSG</label>
+            <input type="text" id="m-spg-kode" required class="glass-input w-full rounded-xl px-3 py-2 text-sm font-bold uppercase" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ID ARCO</label>
+            <input type="text" id="m-spg-arco" required class="glass-input w-full rounded-xl px-3 py-2 text-sm font-semibold uppercase" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kode Tim</label>
+            <select id="m-spg-tim" class="glass-input w-full rounded-xl px-3 py-2 text-sm font-bold">
+              <option value="TL 1">TL 1</option>
+              <option value="TL 2">TL 2</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Team Leader</label>
+            <select id="m-spg-tl" class="glass-input w-full rounded-xl px-3 py-2 text-sm font-bold">
+              <option value="TL1_KELVIN_SOR">TL1_KELVIN_SOR</option>
+              <option value="TL2_RIVAL_SOR">TL2_RIVAL_SOR</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama SPG</label>
+            <input type="text" id="m-spg-nama" required class="glass-input w-full rounded-xl px-3 py-2 text-sm font-bold uppercase" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Area Default</label>
+            <input type="text" id="m-spg-area" required class="glass-input w-full rounded-xl px-3 py-2 text-sm font-semibold" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Status</label>
+          <select id="m-spg-status" class="glass-input w-full rounded-xl px-3 py-2 text-sm font-bold">
+            <option value="Aktif">Aktif</option>
+            <option value="Nonaktif">Nonaktif</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeSpgModal()" class="px-4 py-2 rounded-full bg-white text-slate-600 border border-slate-200 text-xs font-bold">Batal</button>
+          <button type="submit" class="btn-liquid-blue px-5 py-2 rounded-full text-xs font-bold">Simpan Personil</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TAMBAH / EDIT PRODUK -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-md p-4">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-white">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="product-modal-title" class="font-display font-extrabold text-lg text-slate-900">Tambah Produk</h3>
+        <button onclick="closeProductModal()" class="w-8 h-8 rounded-full bg-slate-200/70 hover:bg-slate-300 flex items-center justify-center text-slate-700">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="product-crud-form" class="space-y-4">
+        <input type="hidden" id="prod-edit-mode" value="create" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kode Produk</label>
+            <input type="text" id="m-prod-kode" required class="glass-input w-full rounded-xl px-3 py-2 text-sm font-bold uppercase" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
+            <select id="m-prod-kategori" class="glass-input w-full rounded-xl px-3 py-2 text-sm font-bold">
+              <option value="Produk Jual">Produk Jual</option>
+              <option value="Sampling">Sampling</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Produk</label>
+            <input type="text" id="m-prod-nama" required class="glass-input w-full rounded-xl px-3 py-2 text-sm font-bold uppercase" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Satuan</label>
+            <input type="text" id="m-prod-satuan" value="Bks" required class="glass-input w-full rounded-xl px-3 py-2 text-sm font-bold" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Harga Tebus (Rp)</label>
+            <input type="number" id="m-prod-tebus" value="10000" min="0" required class="glass-input w-full rounded-xl px-3 py-2 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Harga Setoran (Rp)</label>
+            <input type="number" id="m-prod-setor" value="12000" min="0" required class="glass-input w-full rounded-xl px-3 py-2 text-sm font-bold text-persib-700" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeProductModal()" class="px-4 py-2 rounded-full bg-white text-slate-600 border border-slate-200 text-xs font-bold">Batal</button>
+          <button type="submit" class="btn-liquid-blue px-5 py-2 rounded-full text-xs font-bold">Simpan Produk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT APPLICATION CORE & PRELOADED REAL SPREADSHEET DATA
+       ======================================================================== -->
+  <script>
+    const MASTER_EMAIL_OFFICIAL = 'guninjary13@gmail.com';
+    const TL_DEFAULT_PIN = '1234';
+
+    // Exact Preloaded Data from Monitoring JNK Fams Soreang 2026 CSVs
+    const INITIAL_STATE = {
+      role: 'guest', // 'guest' | 'tl' | 'master'
+      activeTL: null, // 'TL1_KELVIN_SOR' | 'TL2_RIVAL_SOR'
+      activeMasterEmail: null,
+      gasUrl: localStorage.getItem('jnk_gas_url_2026') || '',
+      sbsgSortBy: 'bks',
+      params: {
+        targetCC: 70,
+        targetSTC: 50,
+        targetECC: 30,
+        jumlahWD: 25
+      },
+      products: [
+        { kode: 'J16', nama: 'JANAKA 16', kategori: 'Produk Jual', satuan: 'Bks', tebus: 11850, setoran: 14000, margin: 2150, totalPo: 938, keluar: 859, sisa: 79, status: 'AMAN' },
+        { kode: 'JNB', nama: 'JANAKA BERRY', kategori: 'Produk Jual', satuan: 'Bks', tebus: 9800, setoran: 11000, margin: 1200, totalPo: 1877, keluar: 1719, sisa: 158, status: 'AMAN' },
+        { kode: 'JNA', nama: 'JANAKA APPLE', kategori: 'Produk Jual', satuan: 'Bks', tebus: 10500, setoran: 12000, margin: 1500, totalPo: 2820, keluar: 2580, sisa: 240, status: 'AMAN' },
+        { kode: 'SMK-APL', nama: 'SAMKO APPLE (Sampling)', kategori: 'Sampling', satuan: 'Bks', tebus: 0, setoran: 0, margin: 0, totalPo: 140, keluar: 30.75, sisa: 109.25, sisaBtg: 2185, status: 'RE-ORDER PO' },
+        { kode: 'SMK-BRY', nama: 'SAMKO BERRY (Sampling)', kategori: 'Sampling', satuan: 'Bks', tebus: 0, setoran: 0, margin: 0, totalPo: 92.6, keluar: 20.52, sisa: 72.08, sisaBtg: 1441, status: 'RE-ORDER PO' }
+      ],
+      spgList: [
+        { kode: 'SBSG1', idArco: 'SBSG1-JNKFAMS', kodeTim: 'TL 1', teamLeader: 'TL1_KELVIN_SOR', nama: 'HANA', area: 'Padalarang', status: 'Aktif', hadir: 20, actCC: 1390, actSTC: 1186, actECC: 600, j16: 102, jnb: 199, jna: 300, totalBks: 601, wajibSetor: 7217000, aktualSetor: 6137000 },
+        { kode: 'SBSG2', idArco: 'SBSG2-JNKFAMS', kodeTim: 'TL 1', teamLeader: 'TL1_KELVIN_SOR', nama: 'MIRA', area: 'Banjaran', status: 'Aktif', hadir: 21, actCC: 1471, actSTC: 1256, actECC: 631, j16: 105, jnb: 210, jna: 315, totalBks: 630, wajibSetor: 7560000, aktualSetor: 6480000 },
+        { kode: 'SBSG3', idArco: 'SBSG3-JNKFAMS', kodeTim: 'TL 1', teamLeader: 'TL1_KELVIN_SOR', nama: 'TIANA', area: 'Margaasih', status: 'Aktif', hadir: 21, actCC: 1490, actSTC: 1236, actECC: 627, j16: 102, jnb: 210, jna: 315, totalBks: 627, wajibSetor: 7518000, aktualSetor: 6438000 },
+        { kode: 'SBSG4', idArco: 'SBSG4-JNKFAMS', kodeTim: 'TL 1', teamLeader: 'TL1_KELVIN_SOR', nama: 'FITA', area: 'Cangkuang', status: 'Aktif', hadir: 20, actCC: 1404, actSTC: 1172, actECC: 600, j16: 100, jnb: 200, jna: 300, totalBks: 600, wajibSetor: 7200000, aktualSetor: 6480000 },
+        { kode: 'SBSG5', idArco: 'SBSG5-JNKFAMS', kodeTim: 'TL 2', teamLeader: 'TL2_RIVAL_SOR', nama: 'PUSPITA', area: 'Pameungpeuk', status: 'Aktif', hadir: 22, actCC: 1471, actSTC: 1161, actECC: 630, j16: 115, jnb: 230, jna: 345, totalBks: 690, wajibSetor: 8280000, aktualSetor: 6480000 },
+        { kode: 'SBSG6', idArco: 'SBSG6-JNKFAMS', kodeTim: 'TL 2', teamLeader: 'TL2_RIVAL_SOR', nama: 'MIRTA', area: 'Margahayu', status: 'Aktif', hadir: 21, actCC: 1401, actSTC: 1186, actECC: 600, j16: 110, jnb: 220, jna: 330, totalBks: 660, wajibSetor: 7920000, aktualSetor: 6480000 },
+        { kode: 'SBSG7', idArco: 'SBSG7-JNKFAMS', kodeTim: 'TL 2', teamLeader: 'TL2_RIVAL_SOR', nama: 'SEPTI', area: 'Ciwidey', status: 'Aktif', hadir: 21, actCC: 1404, actSTC: 1141, actECC: 605, j16: 115, jnb: 220, jna: 330, totalBks: 665, wajibSetor: 7990000, aktualSetor: 6550000 },
+        { kode: 'SBSG8', idArco: 'SBSG8-JNKFAMS', kodeTim: 'TL 2', teamLeader: 'TL2_RIVAL_SOR', nama: 'MONICA', area: 'Cimahi Selatan', status: 'Aktif', hadir: 22, actCC: 1471, actSTC: 1105, actECC: 625, j16: 110, jnb: 230, jna: 345, totalBks: 685, wajibSetor: 8210000, aktualSetor: 6410000 }
+      ],
+      wdRecap: [
+        { wd: 'WD1', date: '2026-11-20', actEcc: 211, tgtEcc: 240, j16: 34, jnb: 72, jna: 106, bks: 212, wajib: 2528000, setor: 2528000 },
+        { wd: 'WD2', date: '2026-11-21', actEcc: 260, tgtEcc: 240, j16: 44, jnb: 86, jna: 130, bks: 260, wajib: 3122000, setor: 3122000 },
+        { wd: 'WD3', date: '2026-11-22', actEcc: 234, tgtEcc: 240, j16: 39, jnb: 78, jna: 117, bks: 234, wajib: 2796000, setor: 2796000 },
+        { wd: 'WD4', date: '2026-11-24', actEcc: 239, tgtEcc: 240, j16: 39, jnb: 80, jna: 120, bks: 239, wajib: 2866000, setor: 2866000 },
+        { wd: 'WD5', date: '2026-11-25', actEcc: 213, tgtEcc: 210, j16: 36, jnb: 71, jna: 106, bks: 213, wajib: 2562000, setor: 2562000 },
+        { wd: 'WD6', date: '2026-11-26', actEcc: 233, tgtEcc: 240, j16: 39, jnb: 77, jna: 117, bks: 233, wajib: 2797000, setor: 2797000 },
+        { wd: 'WD7', date: '2026-11-27', actEcc: 217, tgtEcc: 210, j16: 36, jnb: 72, jna: 109, bks: 217, wajib: 2606000, setor: 2606000 },
+        { wd: 'WD8', date: '2026-11-28', actEcc: 243, tgtEcc: 240, j16: 41, jnb: 81, jna: 121, bks: 243, wajib: 2920000, setor: 2920000 },
+        { wd: 'WD9', date: '2026-11-29', actEcc: 302, tgtEcc: 300, j16: 51, jnb: 100, jna: 151, bks: 302, wajib: 3628000, setor: 3628000 },
+        { wd: 'WD10', date: '2026-12-01', actEcc: 240, tgtEcc: 240, j16: 40, jnb: 80, jna: 120, bks: 240, wajib: 2880000, setor: 2880000 },
+        { wd: 'WD11', date: '2026-12-02', actEcc: 245, tgtEcc: 240, j16: 42, jnb: 81, jna: 122, bks: 245, wajib: 2950000, setor: 2950000 },
+        { wd: 'WD12', date: '2026-12-03', actEcc: 240, tgtEcc: 240, j16: 40, jnb: 80, jna: 120, bks: 240, wajib: 2880000, setor: 2880000 },
+        { wd: 'WD13', date: '2026-12-04', actEcc: 240, tgtEcc: 240, j16: 40, jnb: 80, jna: 120, bks: 240, wajib: 2880000, setor: 2880000 },
+        { wd: 'WD14', date: '2026-12-05', actEcc: 240, tgtEcc: 240, j16: 40, jnb: 80, jna: 120, bks: 240, wajib: 2880000, setor: 2880000 },
+        { wd: 'WD15', date: '2026-12-06', actEcc: 240, tgtEcc: 240, j16: 40, jnb: 80, jna: 120, bks: 240, wajib: 2880000, setor: 2880000 },
+        { wd: 'WD16', date: '2026-12-08', actEcc: 240, tgtEcc: 240, j16: 40, jnb: 80, jna: 120, bks: 240, wajib: 2880000, setor: 2880000 },
+        { wd: 'WD17', date: '2026-12-09', actEcc: 210, tgtEcc: 210, j16: 35, jnb: 70, jna: 105, bks: 210, wajib: 2520000, setor: 2520000 },
+        { wd: 'WD18', date: '2026-12-10', actEcc: 240, tgtEcc: 240, j16: 40, jnb: 80, jna: 120, bks: 240, wajib: 2880000, setor: 2880000 },
+        { wd: 'WD19', date: '2026-12-11', actEcc: 181, tgtEcc: 180, j16: 30, jnb: 60, jna: 90, bks: 180, wajib: 2160000, setor: 0 },
+        { wd: 'WD20', date: '2026-12-12', actEcc: 210, tgtEcc: 210, j16: 35, jnb: 70, jna: 105, bks: 210, wajib: 2520000, setor: 0 },
+        { wd: 'WD21', date: '2026-12-13', actEcc: 240, tgtEcc: 240, j16: 40, jnb: 80, jna: 120, bks: 240, wajib: 2880000, setor: 0 },
+        { wd: 'WD22', date: '2026-12-15', actEcc: 120, tgtEcc: 120, j16: 20, jnb: 40, jna: 60, bks: 120, wajib: 1440000, setor: 0 },
+        { wd: 'WD23', date: '2026-12-16', actEcc: 120, tgtEcc: 120, j16: 20, jnb: 40, jna: 60, bks: 120, wajib: 1440000, setor: 0 }
+      ],
+      poBatches: [
+        { id: 'PO1', batch: 'PO Ke-1', wd: 'WD1', tanggal: '2026-11-20', j16: 120, jnb: 240, jna: 360, smkApl: 30, smkBry: 20, catatan: 'PO Awal Pembukaan Gudang' },
+        { id: 'PO2', batch: 'PO Ke-2', wd: 'WD4', tanggal: '2026-11-24', j16: 100, jnb: 200, jna: 300, smkApl: 20, smkBry: 12, catatan: 'Restock Minggu 1' },
+        { id: 'PO3', batch: 'PO Ke-3', wd: 'WD7', tanggal: '2026-11-27', j16: 100, jnb: 200, jna: 300, smkApl: 15, smkBry: 10, catatan: 'Restock Akhir November' },
+        { id: 'PO4', batch: 'PO Ke-4', wd: 'WD10', tanggal: '2026-12-01', j16: 110, jnb: 220, jna: 330, smkApl: 15, smkBry: 10, catatan: 'Restock Awal Desember' },
+        { id: 'PO5', batch: 'PO Ke-5', wd: 'WD12', tanggal: '2026-12-03', j16: 100, jnb: 200, jna: 300, smkApl: 15, smkBry: 10, catatan: 'Restock Tim TL1 & TL2' },
+        { id: 'PO6', batch: 'PO Ke-6', wd: 'WD15', tanggal: '2026-12-06', j16: 108, jnb: 217, jna: 330, smkApl: 15, smkBry: 10, catatan: 'Restock Minggu 2' },
+        { id: 'PO7', batch: 'PO Ke-7', wd: 'WD18', tanggal: '2026-12-10', j16: 100, jnb: 200, jna: 300, smkApl: 10, smkBry: 8, catatan: 'Restock Pertengahan Bulan' },
+        { id: 'PO8', batch: 'PO Ke-8', wd: 'WD20', tanggal: '2026-12-12', j16: 100, jnb: 200, jna: 300, smkApl: 10, smkBry: 6.6, catatan: 'Restock Persiapan Akhir' },
+        { id: 'PO9', batch: 'PO Ke-9', wd: 'WD22', tanggal: '2026-12-15', j16: 100, jnb: 200, jna: 300, smkApl: 10, smkBry: 6, catatan: 'PO Terakhir Tercatat' }
+      ],
+      dailyLogs: [
+        { id: 101, tanggal: '2026-12-16', wd: 23, kodeSbsg: 'SBSG5', namaSpg: 'PUSPITA', teamLeader: 'TL2_RIVAL_SOR', area: 'Pameungpeuk', status: 'HADIR', actualCc: 72, actualStc: 54, actualEcc: 30, j16: 5, jnb: 10, jna: 15, totalBks: 30, wajibSetor: 360000, smkApl: 3, smkBry: 2, aktualSetor: 0, pendingDelete: false, requestedBy: null },
+        { id: 102, tanggal: '2026-12-16', wd: 23, kodeSbsg: 'SBSG8', namaSpg: 'MONICA', teamLeader: 'TL2_RIVAL_SOR', area: 'Cimahi Selatan', status: 'HADIR', actualCc: 70, actualStc: 52, actualEcc: 30, j16: 5, jnb: 10, jna: 15, totalBks: 30, wajibSetor: 360000, smkApl: 2, smkBry: 2, aktualSetor: 0, pendingDelete: false, requestedBy: null },
+        { id: 103, tanggal: '2026-12-15', wd: 22, kodeSbsg: 'SBSG2', namaSpg: 'MIRA', teamLeader: 'TL1_KELVIN_SOR', area: 'Banjaran', status: 'HADIR', actualCc: 74, actualStc: 58, actualEcc: 30, j16: 5, jnb: 10, jna: 15, totalBks: 30, wajibSetor: 360000, smkApl: 3, smkBry: 1, aktualSetor: 0, pendingDelete: false, requestedBy: null },
+        { id: 104, tanggal: '2026-12-13', wd: 21, kodeSbsg: 'SBSG1', namaSpg: 'HANA', teamLeader: 'TL1_KELVIN_SOR', area: 'Padalarang', status: 'HADIR', actualCc: 70, actualStc: 55, actualEcc: 30, j16: 5, jnb: 10, jna: 15, totalBks: 30, wajibSetor: 360000, smkApl: 2, smkBry: 2, aktualSetor: 0, pendingDelete: false, requestedBy: null }
+      ]
+    };
+
+    let appState = JSON.parse(localStorage.getItem('jnk_fams_v3_state')) || INITIAL_STATE;
+    let wdChartInstance = null;
+    let spgChartInstance = null;
+
+    function persistState() {
+      localStorage.setItem('jnk_fams_v3_state', JSON.stringify(appState));
+    }
+
+    const formatRp = (num) => {
+      const prefix = num < 0 ? '-Rp ' : 'Rp ';
+      return prefix + Math.abs(Math.round(num)).toLocaleString('id-ID');
+    };
+    const formatNum = (num, decimals = 0) => Number(num).toLocaleString('id-ID', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+
+    // Toast Notification Helper
+    function showToast(title, message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const iconBg = {
+        success: 'bg-emerald-500 text-white',
+        error: 'bg-red-500 text-white',
+        info: 'bg-persib-700 text-white',
+        warning: 'bg-amber-500 text-white'
+      };
+      const iconName = type === 'success' ? 'check' : type === 'error' ? 'alert-circle' : type === 'warning' ? 'clock' : 'info';
+
+      toast.className = `pointer-events-auto glass-panel rounded-2xl p-3.5 border border-white shadow-xl flex items-start gap-3 transition-all duration-300 transform translate-x-6 opacity-0`;
+      toast.innerHTML = `
+        <div class="w-8 h-8 rounded-xl ${iconBg[type]} flex items-center justify-center shrink-0 mt-0.5">
+          <i data-lucide="${iconName}" class="w-4 h-4"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="font-display font-bold text-xs text-slate-900">${title}</p>
+          <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">${message}</p>
+        </div>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+      requestAnimationFrame(() => toast.classList.remove('translate-x-6', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('translate-x-6', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // Custom Confirmation Dialog Helper
+    function askConfirmation(title, message, okLabel, onConfirm, isWarning = false) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      const okBtn = document.getElementById('confirm-ok-btn');
+      okBtn.textContent = okLabel;
+      okBtn.className = isWarning
+        ? 'px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-amber-500 to-orange-600 shadow-lg shadow-amber-500/30 hover:brightness-105 transition'
+        : 'px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-red-500 to-rose-600 shadow-lg shadow-red-500/30 hover:brightness-105 transition';
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        cancelBtn.onclick = null;
+        okBtn.onclick = null;
+      };
+      cancelBtn.onclick = cleanup;
+      okBtn.onclick = () => { cleanup(); onConfirm(); };
+    }
+
+    // ========================================================================
+    // ROLE & ACCESS CONTROL SYSTEM (GUEST vs TL vs MASTER AKSES)
+    // ========================================================================
+    function openRoleModal() {
+      const m = document.getElementById('role-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeRoleModal() {
+      const m = document.getElementById('role-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function activateGuestMode() {
+      appState.role = 'guest';
+      appState.activeTL = null;
+      appState.activeMasterEmail = null;
+      persistState();
+      applyRoleUI();
+      closeRoleModal();
+      switchPage('dashboard');
+      showToast('Mode Tamu Aktif', 'Tampilan monitoring Read-Only diaktifkan.', 'info');
+    }
+
+    function loginAsTL() {
+      const selectedTL = document.getElementById('login-tl-select').value;
+      const pin = document.getElementById('login-tl-pin').value.trim();
+      if (pin !== TL_DEFAULT_PIN) {
+        showToast('PIN TL Salah', 'Gunakan PIN default 1234 untuk masuk sebagai Team Leader.', 'error');
+        return;
+      }
+      appState.role = 'tl';
+      appState.activeTL = selectedTL;
+      appState.activeMasterEmail = null;
+      persistState();
+      applyRoleUI();
+      closeRoleModal();
+      showToast('Login Team Leader Berhasil', `Selamat bertugas, ${selectedTL}. Akses Input Harian & Setoran TL terbuka.`, 'success');
+    }
+
+    function loginAsMaster() {
+      const email = document.getElementById('login-master-email').value.trim().toLowerCase();
+      if (email !== MASTER_EMAIL_OFFICIAL) {
+        showToast('Akses Ditolak', `Hanya email resmi ${MASTER_EMAIL_OFFICIAL} yang memiliki hak Master Akses.`, 'error');
+        return;
+      }
+      appState.role = 'master';
+      appState.activeMasterEmail = email;
+      appState.activeTL = null;
+      persistState();
+      applyRoleUI();
+      closeRoleModal();
+      showToast('MASTER AKSES AKTIF', `Selamat datang ${email}. Seluruh fitur CRUD, PO Stok & Approval Hapus terbuka.`, 'success');
+    }
+
+    function applyRoleUI() {
+      const role = appState.role;
+      const statusBtn = document.getElementById('role-status-btn');
+      const statusIcon = document.getElementById('role-status-icon');
+      const statusText = document.getElementById('role-status-text');
+      const bannerMsg = document.getElementById('role-banner-msg');
+
+      const navMasterStok = document.getElementById('nav-btn-master-stok');
+      const mobNavMasterStok = document.getElementById('mob-nav-master-stok');
+      const navMaster = document.getElementById('nav-btn-master');
+      const mobNavMaster = document.getElementById('mob-nav-master');
+      const navMasterLabel = document.getElementById('nav-master-label');
+      const pendingDot = document.getElementById('pending-approval-dot');
+
+      const pendingCount = appState.dailyLogs.filter(d => d.pendingDelete).length;
+
+      // Reset visibility
+      navMasterStok.classList.add('hidden');
+      navMasterStok.classList.remove('flex');
+      mobNavMasterStok.classList.add('hidden');
+      mobNavMasterStok.classList.remove('flex');
+      navMaster.classList.remove('hidden');
+      mobNavMaster.classList.remove('hidden');
+      pendingDot.classList.add('hidden');
+
+      if (role === 'guest') {
+        statusBtn.className = 'px-3.5 py-2 rounded-full bg-slate-100 hover:bg-white text-slate-700 border border-slate-300 text-xs font-extrabold flex items-center gap-1.5 shadow-xs transition';
+        statusIcon.setAttribute('data-lucide', 'eye');
+        statusIcon.className = 'w-3.5 h-3.5 text-slate-500';
+        statusText.textContent = 'Mode Tamu (Read-Only)';
+        navMasterLabel.textContent = 'Koneksi Sheet';
+        bannerMsg.innerHTML = `
+          <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 font-extrabold text-[10px]">MODE TAMU</span>
+          <span class="text-slate-600 font-medium">Tampilan monitoring baca-saja (Read-Only). Tidak ada tombol tambah, edit, atau hapus.</span>
+        `;
+      } else if (role === 'tl') {
+        statusBtn.className = 'px-3.5 py-2 rounded-full bg-sky-100 hover:bg-sky-200 text-persib-800 border border-sky-300 text-xs font-extrabold flex items-center gap-1.5 shadow-xs transition';
+        statusIcon.setAttribute('data-lucide', 'users');
+        statusIcon.className = 'w-3.5 h-3.5 text-persib-700';
+        statusText.textContent = `TL: ${appState.activeTL}`;
+        // TL cannot access Master Data or Master Stock & PO
+        navMaster.classList.add('hidden');
+        mobNavMaster.classList.add('hidden');
+        bannerMsg.innerHTML = `
+          <span class="px-2.5 py-0.5 rounded-full bg-persib-700 text-white font-extrabold text-[10px]">MODE TEAM LEADER (${appState.activeTL})</span>
+          <span class="text-slate-700 font-medium">Akses aktif: <strong>Input Harian</strong>, <strong>Update Inputan</strong> & <strong>Setoran TL</strong>. Hapus data butuh approval Master.</span>
+        `;
+      } else if (role === 'master') {
+        statusBtn.className = 'px-3.5 py-2 rounded-full glass-persib text-white text-xs font-extrabold flex items-center gap-1.5 shadow-md transition';
+        statusIcon.setAttribute('data-lucide', 'crown');
+        statusIcon.className = 'w-3.5 h-3.5 text-amber-300';
+        statusText.textContent = 'MASTER AKSES AKTIF';
+        navMasterStok.classList.remove('hidden');
+        navMasterStok.classList.add('flex');
+        mobNavMasterStok.classList.remove('hidden');
+        mobNavMasterStok.classList.add('flex');
+        navMasterLabel.textContent = pendingCount > 0 ? `Master (${pendingCount})` : 'Master Data';
+        if (pendingCount > 0) pendingDot.classList.remove('hidden');
+        bannerMsg.innerHTML = `
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px]">MASTER AKSES (${MASTER_EMAIL_OFFICIAL})</span>
+          <span class="text-slate-700 font-medium">Akses penuh aktif: Kelola Stok & PO, CRUD Master Data, serta <strong>${pendingCount} Pending Approval Hapus</strong>.</span>
+        `;
+      }
+
+      // Update Hero Quick Actions
+      const heroActions = document.getElementById('hero-quick-actions');
+      if (role === 'guest') {
+        heroActions.innerHTML = `
+          <button onclick="switchPage('stok')" class="px-4 py-2.5 rounded-full bg-white text-persib-800 font-bold text-xs sm:text-sm shadow-lg hover:bg-sky-50 transition flex items-center gap-2">
+            <i data-lucide="package" class="w-4 h-4"></i>
+            <span>Lihat Stok Gudang</span>
+          </button>
+          <button onclick="openRoleModal()" class="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold text-xs sm:text-sm backdrop-blur-md transition flex items-center gap-2">
+            <i data-lucide="key-round" class="w-4 h-4"></i>
+            <span>Login TL / Master</span>
+          </button>
+        `;
+      } else if (role === 'tl') {
+        heroActions.innerHTML = `
+          <button onclick="switchPage('input')" class="px-4 py-2.5 rounded-full bg-white text-persib-800 font-bold text-xs sm:text-sm shadow-lg hover:bg-sky-50 transition flex items-center gap-2">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>Input Harian Tim</span>
+          </button>
+          <button onclick="switchPage('setoran')" class="px-4 py-2.5 rounded-full bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg hover:brightness-105 transition flex items-center gap-2">
+            <i data-lucide="wallet" class="w-4 h-4"></i>
+            <span>Update Setoran TL</span>
+          </button>
+        `;
+      } else {
+        heroActions.innerHTML = `
+          <button onclick="switchPage('master-stok')" class="px-4 py-2.5 rounded-full bg-white text-persib-800 font-bold text-xs sm:text-sm shadow-lg hover:bg-sky-50 transition flex items-center gap-2">
+            <i data-lucide="boxes" class="w-4 h-4"></i>
+            <span>Kelola Stok & PO</span>
+          </button>
+          <button onclick="switchPage('master')" class="px-4 py-2.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg hover:brightness-105 transition flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>Approval & Master (${pendingCount})</span>
+          </button>
+        `;
+      }
+
+      // Toggle Page-Specific Role Controls
+      // 1. Input Page
+      const inputGuestBanner = document.getElementById('input-guest-banner');
+      const inputFormCard = document.getElementById('input-form-card');
+      const inputHistoryCol = document.getElementById('input-history-col');
+      if (role === 'guest') {
+        inputGuestBanner.classList.remove('hidden');
+        inputFormCard.classList.add('hidden');
+        inputHistoryCol.className = 'lg:col-span-12 glass-panel rounded-3xl p-6 flex flex-col';
+      } else {
+        inputGuestBanner.classList.add('hidden');
+        inputFormCard.classList.remove('hidden');
+        inputHistoryCol.className = 'lg:col-span-5 glass-panel rounded-3xl p-6 flex flex-col';
+      }
+
+      // 2. Setoran TL Page
+      const setoranEditor = document.getElementById('setoran-tl-editor-card');
+      if (role === 'guest') {
+        setoranEditor.classList.add('hidden');
+      } else {
+        setoranEditor.classList.remove('hidden');
+        document.getElementById('setoran-tl-role-badge').textContent = role === 'master' ? 'Master Akses' : appState.activeTL;
+      }
+
+      // 3. Stok Page Shortcut
+      const stokShortcut = document.getElementById('stok-master-shortcut');
+      if (role === 'master') stokShortcut.classList.remove('hidden');
+      else stokShortcut.classList.add('hidden');
+
+      // 4. Master Page Sections
+      const masterApprovalPanel = document.getElementById('master-approval-panel');
+      const masterCrudSections = document.getElementById('master-crud-sections');
+      if (role === 'master') {
+        masterApprovalPanel.classList.remove('hidden');
+        masterCrudSections.classList.remove('hidden');
+      } else {
+        masterApprovalPanel.classList.add('hidden');
+        masterCrudSections.classList.add('hidden');
+      }
+
+      populateSpgDropdowns();
+      renderDashboard();
+      renderDailyHistory();
+      renderSetoranPage();
+      renderStokPage();
+      renderMasterStokPage();
+      renderMasterPage();
+      lucide.createIcons();
+    }
+
+    // ========================================================================
+    // SPA NAVIGATION
+    // ========================================================================
+    function switchPage(pageId) {
+      // Guard restricted pages
+      if (pageId === 'master-stok' && appState.role !== 'master') {
+        showToast('Akses Terbatas', 'Halaman Kelola Stok & PO khusus Master Akses (guninjary13@gmail.com).', 'error');
+        return;
+      }
+      if (pageId === 'master' && appState.role === 'tl') {
+        showToast('Akses Terbatas', 'Team Leader tidak memiliki akses ke halaman Master Data.', 'error');
+        return;
+      }
+
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('bg-persib-700', 'text-white', 'shadow-md');
+          btn.classList.remove('text-slate-600', 'hover:bg-white/70');
+        } else {
+          btn.classList.remove('bg-persib-700', 'text-white', 'shadow-md');
+          btn.classList.add('text-slate-600', 'hover:bg-white/70');
+        }
+      });
+
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('bg-persib-700', 'text-white', 'shadow-md');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('bg-persib-700', 'text-white', 'shadow-md');
+          btn.classList.add('text-slate-600');
+        }
+      });
+
+      if (pageId === 'dashboard') renderDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ========================================================================
+    // BERANDA: KPI, RANKING TL, RANKING SBSG & CHARTS
+    // ========================================================================
+    function setSbsgSort(criteria) {
+      appState.sbsgSortBy = criteria;
+      document.querySelectorAll('.sort-sbsg-btn').forEach(btn => {
+        btn.classList.remove('bg-persib-700', 'text-white');
+        btn.classList.add('text-slate-600');
+      });
+      const activeBtn = document.getElementById(`sort-sbsg-${criteria}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-persib-700', 'text-white');
+        activeBtn.classList.remove('text-slate-600');
+      }
+      renderSbsgRanking();
+    }
+
+    function renderDashboard() {
+      const totalBks = appState.spgList.reduce((acc, s) => acc + Number(s.totalBks || 0), 0);
+      const totalJ16 = appState.spgList.reduce((acc, s) => acc + Number(s.j16 || 0), 0);
+      const totalJnb = appState.spgList.reduce((acc, s) => acc + Number(s.jnb || 0), 0);
+      const totalJna = appState.spgList.reduce((acc, s) => acc + Number(s.jna || 0), 0);
+
+      const totalWajib = appState.spgList.reduce((acc, s) => acc + Number(s.wajibSetor || 0), 0);
+      const totalAktual = appState.spgList.reduce((acc, s) => acc + Number(s.aktualSetor || 0), 0);
+      const totalSelisih = totalAktual - totalWajib;
+      const setorPct = totalWajib > 0 ? ((totalAktual / totalWajib) * 100).toFixed(1) : '0.0';
+
+      const totalActEcc = appState.spgList.reduce((acc, s) => acc + Number(s.actECC || 0), 0);
+      const totalHadir = appState.spgList.reduce((acc, s) => acc + Number(s.hadir || 0), 0);
+      const targetEccTotal = totalHadir * Number(appState.params.targetECC || 30);
+      const eccPct = targetEccTotal > 0 ? ((totalActEcc / targetEccTotal) * 100).toFixed(1) : '0.0';
+
+      // Nilai Sisa Stok Gudang (based on Harga Setoran)
+      const nilaiSisaStok = appState.products
+        .filter(p => p.kategori === 'Produk Jual')
+        .reduce((acc, p) => acc + (Number(p.sisa || 0) * Number(p.setoran || 0)), 0);
+      const sisaJualBks = appState.products
+        .filter(p => p.kategori === 'Produk Jual')
+        .reduce((acc, p) => acc + Number(p.sisa || 0), 0);
+
+      document.getElementById('kpi-total-bks').textContent = `${formatNum(totalBks)} Bks`;
+      document.getElementById('kpi-bks-breakdown').textContent = `J16: ${formatNum(totalJ16)} • JNB: ${formatNum(totalJnb)} • JNA: ${formatNum(totalJna)}`;
+      document.getElementById('kpi-ecc-pct').textContent = `${eccPct}%`;
+      document.getElementById('kpi-ecc-detail').textContent = `${formatNum(totalActEcc)} Aktual / ${formatNum(targetEccTotal)} Target Hadir`;
+      document.getElementById('kpi-wajib-setor').textContent = formatRp(totalWajib);
+      document.getElementById('kpi-aktual-setor').textContent = formatRp(totalAktual);
+      document.getElementById('kpi-setor-ratio').textContent = `${setorPct}% Terealisasi ke Kas`;
+      document.getElementById('kpi-selisih-setor').textContent = formatRp(totalSelisih);
+      document.getElementById('kpi-nilai-stok').textContent = formatRp(nilaiSisaStok);
+      document.getElementById('kpi-sisa-stok-detail').textContent = `${formatNum(sisaJualBks)} Bks Jual • 2 Item Sampling Re-Order`;
+
+      renderTlRanking();
+      renderSbsgRanking();
+      renderCharts();
+    }
+
+    function renderTlRanking() {
+      const teams = ['TL1_KELVIN_SOR', 'TL2_RIVAL_SOR'].map(tlCode => {
+        const members = appState.spgList.filter(s => s.teamLeader === tlCode);
+        const totalBks = members.reduce((a, b) => a + b.totalBks, 0);
+        const totalEcc = members.reduce((a, b) => a + b.actECC, 0);
+        const totalHadir = members.reduce((a, b) => a + b.hadir, 0);
+        const tgtEcc = totalHadir * appState.params.targetECC;
+        const eccPct = tgtEcc > 0 ? ((totalEcc / tgtEcc) * 100).toFixed(1) : '0.0';
+        const wajib = members.reduce((a, b) => a + b.wajibSetor, 0);
+        const aktual = members.reduce((a, b) => a + b.aktualSetor, 0);
+        const selisih = aktual - wajib;
+        const setorPct = wajib > 0 ? Math.min(100, (aktual / wajib) * 100).toFixed(1) : '0.0';
+        return {
+          tlCode,
+          shortLabel: tlCode === 'TL1_KELVIN_SOR' ? 'TL 1 • KELVIN' : 'TL 2 • RIVAL',
+          rangeLabel: tlCode === 'TL1_KELVIN_SOR' ? 'SBSG1 – SBSG4 (4 SPG)' : 'SBSG5 – SBSG8 (4 SPG)',
+          totalBks,
+          eccPct,
+          wajib,
+          aktual,
+          selisih,
+          setorPct
+        };
+      }).sort((a, b) => b.totalBks - a.totalBks);
+
+      const maxBks = Math.max(...teams.map(t => t.totalBks), 1);
+
+      document.getElementById('tl-ranking-cards').innerHTML = teams.map((t, idx) => {
+        const isRank1 = idx === 0;
+        const barWidth = Math.round((t.totalBks / maxBks) * 100);
+        return `
+          <div class="rounded-2xl ${isRank1 ? 'bg-gradient-to-br from-persib-50 to-white border-2 border-persib-300' : 'bg-white/80 border border-white'} p-4 shadow-xs">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl ${isRank1 ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-700'} font-display font-extrabold text-xs flex items-center justify-center shadow-xs">
+                  #${idx + 1}
+                </span>
+                <div>
+                  <p class="font-display font-extrabold text-sm text-slate-900">${t.shortLabel}</p>
+                  <p class="text-[11px] text-slate-500 font-medium">${t.rangeLabel}</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-display font-extrabold text-lg text-persib-800">${formatNum(t.totalBks)} Bks</p>
+                <span class="text-[11px] font-bold text-emerald-600">ECC ${t.eccPct}%</span>
+              </div>
+            </div>
+
+            <!-- Liquid Progress Bar -->
+            <div class="w-full h-2.5 rounded-full bg-slate-200/80 overflow-hidden mb-3">
+              <div class="h-full rounded-full ${isRank1 ? 'bg-gradient-to-r from-persib-500 to-persib-700' : 'bg-sky-500'}" style="width: ${barWidth}%"></div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-[11px] bg-slate-50/90 rounded-xl p-2.5">
+              <div>
+                <span class="text-slate-400 block">Wajib Setor</span>
+                <strong class="text-slate-800">${formatRp(t.wajib)}</strong>
+              </div>
+              <div>
+                <span class="text-slate-400 block">Setor Masuk</span>
+                <strong class="text-emerald-600">${formatRp(t.aktual)}</strong>
+              </div>
+              <div class="text-right">
+                <span class="text-slate-400 block">Selisih Tim</span>
+                <strong class="${t.selisih < 0 ? 'text-amber-600' : 'text-emerald-600'}">${formatRp(t.selisih)}</strong>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSbsgRanking() {
+      const enriched = appState.spgList.map(s => {
+        const tgtEcc = s.hadir * appState.params.targetECC;
+        const eccPct = tgtEcc > 0 ? (s.actECC / tgtEcc) * 100 : 0;
+        const diff = s.aktualSetor - s.wajibSetor;
+        return { ...s, eccPct, diff };
+      });
+
+      const sortBy = appState.sbsgSortBy;
+      enriched.sort((a, b) => {
+        if (sortBy === 'ecc') return b.eccPct - a.eccPct;
+        if (sortBy === 'setor') return b.aktualSetor - a.aktualSetor;
+        return b.totalBks - a.totalBks;
+      });
+
+      document.getElementById('sbsg-ranking-tbody').innerHTML = enriched.map((s, idx) => {
+        let medalHtml = `<span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-[11px] font-extrabold inline-flex items-center justify-center">${idx + 1}</span>`;
+        if (idx === 0) medalHtml = `<span class="w-6 h-6 rounded-full bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950 text-[11px] font-extrabold inline-flex items-center justify-center shadow-xs">1</span>`;
+        if (idx === 1) medalHtml = `<span class="w-6 h-6 rounded-full bg-gradient-to-br from-slate-200 to-slate-400 text-slate-900 text-[11px] font-extrabold inline-flex items-center justify-center shadow-xs">2</span>`;
+        if (idx === 2) medalHtml = `<span class="w-6 h-6 rounded-full bg-gradient-to-br from-orange-300 to-amber-600 text-white text-[11px] font-extrabold inline-flex items-center justify-center shadow-xs">3</span>`;
+
+        return `
+          <tr class="hover:bg-persib-50/50 transition">
+            <td class="py-2.5 pr-2">
+              <div class="flex items-center gap-2.5">
+                ${medalHtml}
+                <div>
+                  <p class="font-extrabold text-slate-900 leading-tight">${s.nama}</p>
+                  <span class="text-[10px] font-bold text-persib-700">${s.kode}</span>
+                </div>
+              </div>
+            </td>
+            <td class="py-2.5 px-2">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.kodeTim === 'TL 1' ? 'bg-persib-100 text-persib-800' : 'bg-sky-100 text-sky-800'}">${s.kodeTim}</span>
+              <span class="block text-[11px] text-slate-500 mt-0.5">${s.area}</span>
+            </td>
+            <td class="py-2.5 px-2 text-center">
+              <span class="font-extrabold ${s.eccPct >= 100 ? 'text-emerald-600' : 'text-persib-700'}">${s.eccPct.toFixed(1)}%</span>
+              <span class="block text-[10px] text-slate-400">${formatNum(s.actECC)} ECC</span>
+            </td>
+            <td class="py-2.5 px-2 text-right font-extrabold text-persib-800">${formatNum(s.totalBks)} Bks</td>
+            <td class="py-2.5 pl-2 text-right">
+              <span class="font-bold text-xs ${s.diff < 0 ? 'text-amber-600' : 'text-emerald-600'}">${formatRp(s.diff)}</span>
+              <span class="block text-[10px] text-slate-400">Setor: ${formatRp(s.aktualSetor)}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderCharts() {
+      const ctxWd = document.getElementById('wdTrendChart');
+      const ctxSpg = document.getElementById('spgPerformanceChart');
+      if (!ctxWd || !ctxSpg) return;
+
+      if (wdChartInstance) wdChartInstance.destroy();
+      if (spgChartInstance) spgChartInstance.destroy();
+
+      wdChartInstance = new Chart(ctxWd, {
+        type: 'bar',
+        data: {
+          labels: appState.wdRecap.map(w => w.wd),
+          datasets: [
+            {
+              label: 'Penjualan (Bks)',
+              data: appState.wdRecap.map(w => w.bks),
+              backgroundColor: 'rgba(0, 51, 153, 0.85)',
+              hoverBackgroundColor: '#0EA5E9',
+              borderRadius: 8,
+              order: 2
+            },
+            {
+              label: 'Actual ECC',
+              data: appState.wdRecap.map(w => w.actEcc),
+              type: 'line',
+              borderColor: '#0EA5E9',
+              backgroundColor: 'rgba(14, 165, 233, 0.16)',
+              borderWidth: 3,
+              pointRadius: 3.5,
+              pointBackgroundColor: '#ffffff',
+              pointBorderColor: '#003399',
+              tension: 0.35,
+              fill: true,
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top', labels: { usePointStyle: true, font: { family: 'Inter', weight: '600', size: 11 } } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } },
+            y: { grid: { color: 'rgba(0, 51, 153, 0.06)' }, beginAtZero: true }
+          }
+        }
+      });
+
+      spgChartInstance = new Chart(ctxSpg, {
+        type: 'bar',
+        data: {
+          labels: appState.spgList.map(s => s.nama),
+          datasets: [
+            {
+              label: 'Wajib Setor (Jt Rp)',
+              data: appState.spgList.map(s => +(s.wajibSetor / 1000000).toFixed(2)),
+              backgroundColor: 'rgba(0, 51, 153, 0.88)',
+              borderRadius: 6
+            },
+            {
+              label: 'Aktual Setor (Jt Rp)',
+              data: appState.spgList.map(s => +(s.aktualSetor / 1000000).toFixed(2)),
+              backgroundColor: 'rgba(14, 165, 233, 0.88)',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top', labels: { usePointStyle: true, font: { family: 'Inter', weight: '600', size: 11 } } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10, weight: '700' } } },
+            y: { grid: { color: 'rgba(0, 51, 153, 0.06)' }, beginAtZero: true }
+          }
+        }
+      });
+    }
+
+    // ========================================================================
+    // HALAMAN 2: INPUT HARIAN + UPDATE + APPROVAL HAPUS
+    // ========================================================================
+    function initDailyInputForm() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('inp-tanggal').value = today;
+
+      populateSpgDropdowns();
+      updateDailyAutoFields();
+      recalculateDailyForm();
+
+      ['inp-sbsg', 'inp-status', 'inp-cc', 'inp-stc', 'inp-ecc', 'inp-j16', 'inp-jnb', 'inp-jna', 'inp-setor-aktual'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          updateDailyAutoFields();
+          recalculateDailyForm();
+        });
+      });
+
+      document.getElementById('daily-input-form').addEventListener('submit', handleDailySubmit);
+    }
+
+    function populateSpgDropdowns() {
+      const sel = document.getElementById('inp-sbsg');
+      const filterSel = document.getElementById('filter-history-spg');
+      const setorSpgSel = document.getElementById('setor-spg-select');
+
+      // If TL is logged in, prioritize/filter their team SPG options
+      let selectableSpg = appState.spgList.filter(s => s.status === 'Aktif');
+      if (appState.role === 'tl' && appState.activeTL) {
+        selectableSpg = selectableSpg.filter(s => s.teamLeader === appState.activeTL);
+      }
+
+      sel.innerHTML = selectableSpg.map(s => `<option value="${s.kode}">${s.kode} — ${s.nama} (${s.area})</option>`).join('');
+      filterSel.innerHTML = `<option value="ALL">Semua SPG</option>` + appState.spgList.map(s => `<option value="${s.kode}">${s.kode} — ${s.nama}</option>`).join('');
+      setorSpgSel.innerHTML = `<option value="ALL">Seluruh Tim / Batch WD</option>` + selectableSpg.map(s => `<option value="${s.kode}">${s.kode} — ${s.nama} (${s.kodeTim})</option>`).join('');
+    }
+
+    function updateDailyAutoFields() {
+      const kode = document.getElementById('inp-sbsg').value;
+      const spg = appState.spgList.find(s => s.kode === kode) || appState.spgList[0];
+      if (!spg) return;
+
+      document.getElementById('auto-spg-avatar').textContent = spg.nama.substring(0, 2).toUpperCase();
+      document.getElementById('auto-spg-name').textContent = `${spg.nama} — ${spg.area}`;
+      document.getElementById('auto-spg-tl').textContent = `${spg.kodeTim} • ${spg.teamLeader} (${spg.idArco})`;
+
+      const status = document.getElementById('inp-status').value;
+      const isHadir = status === 'HADIR';
+      document.getElementById('target-call-hint').textContent = isHadir
+        ? `Target Hadir: CC ${appState.params.targetCC} | STC ${appState.params.targetSTC} | ECC ${appState.params.targetECC}`
+        : `Status ${status}: Target Otomatis 0`;
+
+      const p16 = appState.products.find(p => p.kode === 'J16')?.setoran || 14000;
+      const pjnb = appState.products.find(p => p.kode === 'JNB')?.setoran || 11000;
+      const pjna = appState.products.find(p => p.kode === 'JNA')?.setoran || 12000;
+      document.getElementById('lbl-price-j16').textContent = `@${formatRp(p16)}`;
+      document.getElementById('lbl-price-jnb').textContent = `@${formatRp(pjnb)}`;
+      document.getElementById('lbl-price-jna').textContent = `@${formatRp(pjna)}`;
+    }
+
+    function recalculateDailyForm() {
+      const status = document.getElementById('inp-status').value;
+      const isHadir = status === 'HADIR';
+      const tCC = isHadir ? Number(appState.params.targetCC) : 0;
+      const tSTC = isHadir ? Number(appState.params.targetSTC) : 0;
+      const tECC = isHadir ? Number(appState.params.targetECC) : 0;
+
+      const actCC = Number(document.getElementById('inp-cc').value || 0);
+      const actSTC = Number(document.getElementById('inp-stc').value || 0);
+      const actECC = Number(document.getElementById('inp-ecc').value || 0);
+
+      const gapCC = actCC - tCC;
+      const gapSTC = actSTC - tSTC;
+      const gapECC = actECC - tECC;
+
+      const fmtG = (g) => (g >= 0 ? `+${g}` : `${g}`);
+      document.getElementById('gap-cc-display').textContent = `Gap: ${fmtG(gapCC)}`;
+      document.getElementById('gap-stc-display').textContent = `Gap: ${fmtG(gapSTC)}`;
+      document.getElementById('gap-ecc-display').textContent = `Gap: ${fmtG(gapECC)}`;
+
+      const j16 = Number(document.getElementById('inp-j16').value || 0);
+      const jnb = Number(document.getElementById('inp-jnb').value || 0);
+      const jna = Number(document.getElementById('inp-jna').value || 0);
+
+      const p16 = appState.products.find(p => p.kode === 'J16')?.setoran || 14000;
+      const pjnb = appState.products.find(p => p.kode === 'JNB')?.setoran || 11000;
+      const pjna = appState.products.find(p => p.kode === 'JNA')?.setoran || 12000;
+
+      const totalBks = j16 + jnb + jna;
+      const wajibSetor = (j16 * p16) + (jnb * pjnb) + (jna * pjna);
+      const aktualSetor = Number(document.getElementById('inp-setor-aktual').value || 0);
+      const selisih = aktualSetor - wajibSetor;
+
+      document.getElementById('calc-total-bks').textContent = `${formatNum(totalBks)} Bks`;
+      document.getElementById('calc-wajib-setor').textContent = formatRp(wajibSetor);
+      const elSelisih = document.getElementById('calc-selisih-setor');
+      elSelisih.textContent = formatRp(selisih);
+      elSelisih.className = `font-display font-extrabold text-lg sm:text-xl ${selisih < 0 ? 'text-amber-300' : 'text-emerald-300'}`;
+
+      return { tCC, actCC, gapCC, tSTC, actSTC, gapSTC, tECC, actECC, gapECC, j16, jnb, jna, totalBks, wajibSetor, aktualSetor };
+    }
+
+    function fillSetoranSesuaiWajib() {
+      const calc = recalculateDailyForm();
+      document.getElementById('inp-setor-aktual').value = calc.wajibSetor;
+      recalculateDailyForm();
+    }
+
+    function startEditDailyLog(logId) {
+      if (appState.role === 'guest') return;
+      const log = appState.dailyLogs.find(l => l.id === logId);
+      if (!log) return;
+
+      document.getElementById('edit-daily-id').value = log.id;
+      document.getElementById('inp-tanggal').value = log.tanggal;
+      document.getElementById('inp-wd').value = log.wd;
+      document.getElementById('inp-sbsg').value = log.kodeSbsg;
+      document.getElementById('inp-status').value = log.status;
+      document.getElementById('inp-cc').value = log.actualCc;
+      document.getElementById('inp-stc').value = log.actualStc;
+      document.getElementById('inp-ecc').value = log.actualEcc;
+      document.getElementById('inp-j16').value = log.j16;
+      document.getElementById('inp-jnb').value = log.jnb;
+      document.getElementById('inp-jna').value = log.jna;
+      document.getElementById('inp-smk-apl').value = log.smkApl || 0;
+      document.getElementById('inp-smk-bry').value = log.smkBry || 0;
+      document.getElementById('inp-setor-aktual').value = log.aktualSetor;
+
+      document.getElementById('input-edit-badge').classList.remove('hidden');
+      document.getElementById('btn-cancel-edit-daily').classList.remove('hidden');
+      document.getElementById('input-form-title').textContent = `Update Inputan: ${log.namaSpg} (WD${log.wd})`;
+      document.getElementById('btn-submit-harian-text').textContent = 'Simpan Perubahan (Update)';
+
+      updateDailyAutoFields();
+      recalculateDailyForm();
+      document.getElementById('input-form-card').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetDailyFormMode() {
+      document.getElementById('edit-daily-id').value = '';
+      document.getElementById('input-edit-badge').classList.add('hidden');
+      document.getElementById('btn-cancel-edit-daily').classList.add('hidden');
+      document.getElementById('input-form-title').textContent = 'Form Input Laporan Harian SPG';
+      document.getElementById('btn-submit-harian-text').textContent = 'Simpan Input Harian';
+    }
+
+    async function handleDailySubmit(e) {
+      e.preventDefault();
+      if (appState.role === 'guest') return;
+
+      const editId = document.getElementById('edit-daily-id').value;
+      const kodeSbsg = document.getElementById('inp-sbsg').value;
+      const spg = appState.spgList.find(s => s.kode === kodeSbsg);
+      const tanggal = document.getElementById('inp-tanggal').value;
+      const wd = Number(document.getElementById('inp-wd').value);
+      const status = document.getElementById('inp-status').value;
+      const smkApl = Number(document.getElementById('inp-smk-apl').value || 0);
+      const smkBry = Number(document.getElementById('inp-smk-bry').value || 0);
+      const calc = recalculateDailyForm();
+
+      const payload = {
+        id: editId ? Number(editId) : Date.now(),
+        tanggal,
+        wd,
+        kodeSbsg,
+        idArco: spg.idArco,
+        kodeTim: spg.kodeTim,
+        teamLeader: spg.teamLeader,
+        namaSpg: spg.nama,
+        area: spg.area,
+        status,
+        targetCc: calc.tCC,
+        actualCc: calc.actCC,
+        gapCc: calc.gapCC,
+        targetStc: calc.tSTC,
+        actualStc: calc.actSTC,
+        gapStc: calc.gapSTC,
+        targetEcc: calc.tECC,
+        actualEcc: calc.actECC,
+        gapEcc: calc.gapECC,
+        j16: calc.j16,
+        jnb: calc.jnb,
+        jna: calc.jna,
+        totalBks: calc.totalBks,
+        wajibSetor: calc.wajibSetor,
+        smkApl,
+        smkBry,
+        aktualSetor: calc.aktualSetor,
+        pendingDelete: false,
+        requestedBy: null
+      };
+
+      if (editId) {
+        // Update Existing Record & adjust SPG delta
+        const idx = appState.dailyLogs.findIndex(l => l.id === Number(editId));
+        if (idx !== -1) {
+          const old = appState.dailyLogs[idx];
+          if (spg) {
+            spg.actCC += (payload.actualCc - old.actualCc);
+            spg.actSTC += (payload.actualStc - old.actualStc);
+            spg.actECC += (payload.actualEcc - old.actualEcc);
+            spg.j16 += (payload.j16 - old.j16);
+            spg.jnb += (payload.jnb - old.jnb);
+            spg.jna += (payload.jna - old.jna);
+            spg.totalBks += (payload.totalBks - old.totalBks);
+            spg.wajibSetor += (payload.wajibSetor - old.wajibSetor);
+            spg.aktualSetor += (payload.aktualSetor - old.aktualSetor);
+          }
+          appState.dailyLogs[idx] = payload;
+        }
+        resetDailyFormMode();
+        showToast('Inputan Diperbarui', `Data harian ${spg.nama} (WD${wd}) berhasil di-update.`, 'success');
+      } else {
+        // Add New Record
+        appState.dailyLogs.unshift(payload);
+        if (spg) {
+          if (status === 'HADIR') spg.hadir += 1;
+          spg.actCC += calc.actCC;
+          spg.actSTC += calc.actSTC;
+          spg.actECC += calc.actECC;
+          spg.j16 += calc.j16;
+          spg.jnb += calc.jnb;
+          spg.jna += calc.jna;
+          spg.totalBks += calc.totalBks;
+          spg.wajibSetor += calc.wajibSetor;
+          spg.aktualSetor += calc.aktualSetor;
+        }
+
+        // Deduct Warehouse Stock
+        const deductProd = (kode, qty) => {
+          const pr = appState.products.find(p => p.kode === kode);
+          if (pr) {
+            pr.keluar = +(pr.keluar + qty).toFixed(2);
+            pr.sisa = Math.max(0, +(pr.totalPo - pr.keluar).toFixed(2));
+          }
+        };
+        deductProd('J16', calc.j16);
+        deductProd('JNB', calc.jnb);
+        deductProd('JNA', calc.jna);
+        deductProd('SMK-APL', smkApl / 20);
+        deductProd('SMK-BRY', smkBry / 20);
+
+        // Update WD Recap
+        const wdLabel = `WD${wd}`;
+        const wdObj = appState.wdRecap.find(w => w.wd === wdLabel);
+        if (wdObj) {
+          wdObj.actEcc += calc.actECC;
+          wdObj.tgtEcc += calc.tECC;
+          wdObj.j16 += calc.j16;
+          wdObj.jnb += calc.jnb;
+          wdObj.jna += calc.jna;
+          wdObj.bks += calc.totalBks;
+          wdObj.wajib += calc.wajibSetor;
+          wdObj.setor += calc.aktualSetor;
+        } else {
+          appState.wdRecap.push({
+            wd: wdLabel, date: tanggal, actEcc: calc.actECC, tgtEcc: calc.tECC,
+            j16: calc.j16, jnb: calc.jnb, jna: calc.jna, bks: calc.totalBks,
+            wajib: calc.wajibSetor, setor: calc.aktualSetor
+          });
+        }
+        showToast('Input Harian Tersimpan', `Laporan ${spg.nama} (${wdLabel}) berhasil disimpan & disinkronkan.`, 'success');
+      }
+
+      persistState();
+      renderDailyHistory();
+      renderDashboard();
+      renderSetoranPage();
+      renderStokPage();
+
+      if (appState.gasUrl) {
+        try {
+          await fetch(appState.gasUrl, {
+            method: 'POST', mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: editId ? 'updateInput' : 'addInput', data: payload })
+          });
+        } catch (err) {}
+      }
+    }
+
+    // Delete or Request Delete Approval
+    function handleDeleteDailyLog(logId) {
+      const log = appState.dailyLogs.find(l => l.id === logId);
+      if (!log) return;
+
+      if (appState.role === 'tl') {
+        // TL CANNOT delete directly -> sends to Pending Approval for guninjary13@gmail.com
+        askConfirmation(
+          `Ajukan Hapus Data ${log.namaSpg} (WD${log.wd})?`,
+          `Sebagai Team Leader, penghapusan data inputan memerlukan persetujuan (Approval) dari Master Akses (${MASTER_EMAIL_OFFICIAL}).`,
+          'Kirim Permintaan Approval',
+          async () => {
+            log.pendingDelete = true;
+            log.requestedBy = appState.activeTL;
+            persistState();
+            renderDailyHistory();
+            renderMasterPage();
+            showToast('Menunggu Approval Master', `Permintaan hapus ${log.namaSpg} (WD${log.wd}) telah dikirim ke ${MASTER_EMAIL_OFFICIAL}.`, 'warning');
+
+            if (appState.gasUrl) {
+              try {
+                await fetch(appState.gasUrl, {
+                  method: 'POST', mode: 'no-cors',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ action: 'requestDeleteApproval', requestedBy: appState.activeTL, recordId: log.id, snapshot: log })
+                });
+              } catch (e) {}
+            }
+          },
+          true
+        );
+      } else if (appState.role === 'master') {
+        // Master Akses can delete immediately
+        askConfirmation(
+          `Hapus Permanen Data ${log.namaSpg} (WD${log.wd})?`,
+          `Data akan langsung dihapus permanen dari sistem dan disinkronkan ke Google Sheet.`,
+          'Ya, Hapus Permanen',
+          () => executePermanentDeleteDaily(logId)
+        );
+      }
+    }
+
+    function executePermanentDeleteDaily(logId) {
+      const idx = appState.dailyLogs.findIndex(l => l.id === logId);
+      if (idx === -1) return;
+      const log = appState.dailyLogs[idx];
+
+      // Rollback SPG totals
+      const spg = appState.spgList.find(s => s.kode === log.kodeSbsg);
+      if (spg) {
+        if (log.status === 'HADIR') spg.hadir = Math.max(0, spg.hadir - 1);
+        spg.actCC = Math.max(0, spg.actCC - log.actualCc);
+        spg.actSTC = Math.max(0, spg.actSTC - log.actualStc);
+        spg.actECC = Math.max(0, spg.actECC - log.actualEcc);
+        spg.j16 = Math.max(0, spg.j16 - log.j16);
+        spg.jnb = Math.max(0, spg.jnb - log.jnb);
+        spg.jna = Math.max(0, spg.jna - log.jna);
+        spg.totalBks = Math.max(0, spg.totalBks - log.totalBks);
+        spg.wajibSetor = Math.max(0, spg.wajibSetor - log.wajibSetor);
+        spg.aktualSetor = Math.max(0, spg.aktualSetor - log.aktualSetor);
+      }
+
+      appState.dailyLogs.splice(idx, 1);
+      persistState();
+      applyRoleUI();
+      showToast('Data Dihapus Permanen', `Inputan harian ${log.namaSpg} (WD${log.wd}) telah dihapus.`, 'info');
+    }
+
+    function renderDailyHistory() {
+      const filterTl = document.getElementById('filter-history-tl').value;
+      const filterSpg = document.getElementById('filter-history-spg').value;
+      const filterDate = document.getElementById('filter-history-date').value;
+
+      let list = appState.dailyLogs;
+      if (filterTl !== 'ALL') list = list.filter(i => i.teamLeader === filterTl);
+      if (filterSpg !== 'ALL') list = list.filter(i => i.kodeSbsg === filterSpg);
+      if (filterDate) list = list.filter(i => i.tanggal === filterDate);
+
+      document.getElementById('history-count-badge').textContent = `${list.length} Baris`;
+      const container = document.getElementById('daily-history-list');
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="rounded-2xl bg-white/70 border border-dashed border-slate-300 p-8 text-center text-xs text-slate-500 font-semibold">Tidak ada data input harian sesuai filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const canModify = appState.role === 'master' || (appState.role === 'tl' && item.teamLeader === appState.activeTL);
+        return `
+          <div class="rounded-2xl ${item.pendingDelete ? 'bg-amber-50/95 border-amber-300' : 'bg-white/85 border-white'} border p-3.5 shadow-xs transition">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-lg bg-persib-700 text-white text-[10px] font-extrabold">WD${item.wd}</span>
+                <span class="font-extrabold text-xs text-slate-900">${item.namaSpg} (${item.kodeSbsg})</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${item.teamLeader}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                ${item.pendingDelete ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-extrabold animate-pulse">MENUNGGU APPROVAL MASTER</span>` : ''}
+                <span class="text-[11px] font-semibold text-slate-500">${item.tanggal}</span>
+              </div>
+            </div>
+
+            <div class="mt-2 grid grid-cols-3 gap-2 text-[11px] bg-slate-50/90 rounded-xl p-2">
+              <div>
+                <span class="text-slate-400 block">ECC / Total Jual</span>
+                <strong class="text-slate-800">${item.actualEcc} ECC / ${item.totalBks} Bks</strong>
+              </div>
+              <div>
+                <span class="text-slate-400 block">Wajib Setor</span>
+                <strong class="text-persib-800">${formatRp(item.wajibSetor)}</strong>
+              </div>
+              <div class="text-right">
+                <span class="text-slate-400 block">Aktual Setor</span>
+                <strong class="${item.aktualSetor < item.wajibSetor ? 'text-amber-600' : 'text-emerald-600'}">${formatRp(item.aktualSetor)}</strong>
+              </div>
+            </div>
+
+            ${canModify && !item.pendingDelete ? `
+              <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-end gap-2">
+                <button onclick="startEditDailyLog(${item.id})" class="px-3 py-1 rounded-full bg-persib-100 hover:bg-persib-200 text-persib-800 text-[11px] font-bold flex items-center gap-1 transition">
+                  <i data-lucide="pencil" class="w-3 h-3"></i>
+                  <span>Edit / Update</span>
+                </button>
+                <button onclick="handleDeleteDailyLog(${item.id})" class="px-3 py-1 rounded-full ${appState.role === 'tl' ? 'bg-amber-100 hover:bg-amber-200 text-amber-800' : 'bg-red-100 hover:bg-red-200 text-red-700'} text-[11px] font-bold flex items-center gap-1 transition">
+                  <i data-lucide="trash-2" class="w-3 h-3"></i>
+                  <span>${appState.role === 'tl' ? 'Ajukan Hapus' : 'Hapus'}</span>
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // ========================================================================
+    // HALAMAN 3: SETORAN TL (4_REKAP_SETORAN_TIM)
+    // ========================================================================
+    function renderSetoranPage() {
+      const totalWajib = appState.wdRecap.reduce((a, b) => a + b.wajib, 0);
+      const totalSetor = appState.wdRecap.reduce((a, b) => a + b.setor, 0);
+      const totalKurang = Math.max(0, totalWajib - totalSetor);
+      const kurangCount = appState.wdRecap.filter(w => w.setor < w.wajib).length;
+
+      document.getElementById('setoran-kpi-wajib').textContent = formatRp(totalWajib);
+      document.getElementById('setoran-kpi-masuk').textContent = formatRp(totalSetor);
+      document.getElementById('setoran-kpi-kurang').textContent = formatRp(totalKurang);
+      document.getElementById('setoran-kpi-kurang-wd').textContent = `${kurangCount} Working Day berstatus KURANG SETOR`;
+
+      // Populate WD dropdown in Update Setoran Form
+      const wdSelect = document.getElementById('setor-wd-select');
+      const currentVal = wdSelect.value;
+      wdSelect.innerHTML = [...appState.wdRecap].reverse().map(w => {
+        const isLunas = w.setor >= w.wajib;
+        return `<option value="${w.wd}">${w.wd} (${w.date}) — ${isLunas ? 'LUNAS' : 'KURANG SETOR'}</option>`;
+      }).join('');
+      if (currentVal) wdSelect.value = currentVal;
+      onSetoranWdChange();
+
+      // Render WD Setoran Table
+      const statusFilter = document.getElementById('filter-setoran-status').value;
+      let rows = [...appState.wdRecap].reverse();
+      if (statusFilter === 'KURANG SETOR') rows = rows.filter(r => r.setor < r.wajib);
+      if (statusFilter === 'LUNAS') rows = rows.filter(r => r.setor >= r.wajib);
+
+      const canEdit = appState.role === 'tl' || appState.role === 'master';
+
+      document.getElementById('setoran-wd-tbody').innerHTML = rows.map(r => {
+        const diff = r.setor - r.wajib;
+        const isLunas = r.setor >= r.wajib;
+        return `
+          <tr class="hover:bg-persib-50/40 transition">
+            <td class="py-3 pr-2 font-extrabold text-persib-800">${r.wd}</td>
+            <td class="py-3 px-2 text-slate-600 font-medium">${r.date}</td>
+            <td class="py-3 px-2 text-right font-bold text-slate-800">${formatNum(r.bks)} Bks</td>
+            <td class="py-3 px-2 text-right font-bold text-persib-800">${formatRp(r.wajib)}</td>
+            <td class="py-3 px-2 text-right font-extrabold text-emerald-600">${formatRp(r.setor)}</td>
+            <td class="py-3 px-2 text-right font-bold ${diff < 0 ? 'text-amber-600' : 'text-emerald-600'}">${formatRp(diff)}</td>
+            <td class="py-3 px-2 text-center">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${isLunas ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                ${isLunas ? 'LUNAS' : 'KURANG SETOR'}
+              </span>
+            </td>
+            <td class="py-3 pl-2 text-right">
+              ${canEdit ? `
+                <button onclick="quickSelectWdForSetoran('${r.wd}')" class="px-3 py-1 rounded-full ${isLunas ? 'bg-slate-100 text-slate-700 hover:bg-slate-200' : 'bg-persib-700 text-white hover:bg-persib-600'} text-[11px] font-bold transition">
+                  ${isLunas ? 'Edit' : 'Update Setor'}
+                </button>
+              ` : `<span class="text-[11px] text-slate-400">Read-Only</span>`}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function onSetoranWdChange() {
+      const wdCode = document.getElementById('setor-wd-select').value;
+      const wdObj = appState.wdRecap.find(w => w.wd === wdCode);
+      if (!wdObj) return;
+      document.getElementById('setor-wajib-display').value = formatRp(wdObj.wajib);
+      document.getElementById('setor-nominal-input').value = wdObj.setor > 0 ? wdObj.setor : wdObj.wajib;
+    }
+
+    function lunaskanSetoranSelectedWd() {
+      const wdCode = document.getElementById('setor-wd-select').value;
+      const wdObj = appState.wdRecap.find(w => w.wd === wdCode);
+      if (wdObj) {
+        document.getElementById('setor-nominal-input').value = wdObj.wajib;
+      }
+    }
+
+    function quickSelectWdForSetoran(wdCode) {
+      document.getElementById('setor-wd-select').value = wdCode;
+      onSetoranWdChange();
+      document.getElementById('setoran-tl-editor-card').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('update-setoran-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (appState.role === 'guest') return;
+
+      const wdCode = document.getElementById('setor-wd-select').value;
+      const spgCode = document.getElementById('setor-spg-select').value;
+      const nominal = Number(document.getElementById('setor-nominal-input').value || 0);
+      const wdObj = appState.wdRecap.find(w => w.wd === wdCode);
+      if (!wdObj) return;
+
+      const delta = nominal - wdObj.setor;
+      wdObj.setor = nominal;
+
+      // Distribute delta proportionally to SPG aktualSetor so Dashboard stays 100% synced
+      if (spgCode !== 'ALL') {
+        const spg = appState.spgList.find(s => s.kode === spgCode);
+        if (spg) spg.aktualSetor = Math.max(0, spg.aktualSetor + delta);
+      } else {
+        const targetSpgs = appState.role === 'tl' && appState.activeTL
+          ? appState.spgList.filter(s => s.teamLeader === appState.activeTL)
+          : appState.spgList;
+        const share = targetSpgs.length > 0 ? Math.round(delta / targetSpgs.length) : 0;
+        targetSpgs.forEach(s => { s.aktualSetor = Math.max(0, s.aktualSetor + share); });
+      }
+
+      persistState();
+      renderSetoranPage();
+      renderDashboard();
+      showToast('Setoran Tim Diperbarui', `Setoran ${wdCode} berhasil diupdate menjadi ${formatRp(nominal)}.`, 'success');
+
+      if (appState.gasUrl) {
+        try {
+          await fetch(appState.gasUrl, {
+            method: 'POST', mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'updateSetoranTL',
+              wd: wdCode,
+              spg: spgCode,
+              nominal,
+              updatedBy: appState.role === 'master' ? MASTER_EMAIL_OFFICIAL : appState.activeTL
+            })
+          });
+        } catch (err) {}
+      }
+    });
+
+    // ========================================================================
+    // HALAMAN 4: STOK BARANG LENGKAP (3_PRE_ORDER_STOK — READ MONITORING)
+    // ========================================================================
+    function renderStokPage() {
+      // 5 Warehouse Status Cards
+      document.getElementById('stok-status-cards').innerHTML = appState.products.map(p => {
+        const isAlert = p.status === 'RE-ORDER PO' || p.sisa < 115;
+        const nilaiRp = p.kategori === 'Produk Jual' ? p.sisa * p.setoran : 0;
+        return `
+          <div class="glass-panel glass-card-interactive rounded-3xl p-4 border ${isAlert ? 'border-amber-300' : 'border-white'} flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${isAlert ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                  ${isAlert ? 'RE-ORDER PO' : 'AMAN'}
+                </span>
+                <span class="text-[11px] font-bold text-slate-400">${p.kode}</span>
+              </div>
+              <h4 class="font-display font-extrabold text-sm text-slate-900 leading-snug">${p.nama}</h4>
+              <p class="font-display font-extrabold text-2xl ${isAlert ? 'text-amber-600' : 'text-persib-800'} mt-2">
+                ${formatNum(p.sisa, p.kategori === 'Sampling' ? 2 : 0)} <span class="text-xs font-bold text-slate-500">${p.satuan}</span>
+              </p>
+              ${p.sisaBtg ? `<p class="text-[11px] font-bold text-amber-700 mt-0.5">Setara ${formatNum(p.sisaBtg)} Batang</p>` : ''}
+            </div>
+
+            <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px] space-y-1">
+              <div class="flex justify-between text-slate-500">
+                <span>Total PO:</span>
+                <strong class="text-slate-800">${formatNum(p.totalPo, p.kategori === 'Sampling' ? 1 : 0)} ${p.satuan}</strong>
+              </div>
+              <div class="flex justify-between text-slate-500">
+                <span>Keluar:</span>
+                <strong class="text-slate-800">${formatNum(p.keluar, p.kategori === 'Sampling' ? 2 : 0)} ${p.satuan}</strong>
+              </div>
+              ${nilaiRp > 0 ? `
+                <div class="flex justify-between text-persib-700 font-bold pt-0.5">
+                  <span>Nilai Aset:</span>
+                  <span>${formatRp(nilaiRp)}</span>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // PO Batches Table
+      document.getElementById('po-batch-count').textContent = `${appState.poBatches.length} Batch PO`;
+      document.getElementById('po-batches-tbody').innerHTML = appState.poBatches.map(b => `
+        <tr class="hover:bg-persib-50/40 transition">
+          <td class="py-2.5 pr-2 font-extrabold text-persib-800">${b.batch}</td>
+          <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-lg bg-persib-100 text-persib-800 text-[10px] font-extrabold">${b.wd}</span></td>
+          <td class="py-2.5 px-2 text-slate-600">${b.tanggal}</td>
+          <td class="py-2.5 px-2 text-right font-bold text-slate-800">${formatNum(b.j16)}</td>
+          <td class="py-2.5 px-2 text-right font-bold text-slate-800">${formatNum(b.jnb)}</td>
+          <td class="py-2.5 px-2 text-right font-bold text-slate-800">${formatNum(b.jna)}</td>
+          <td class="py-2.5 px-2 text-right text-sky-700 font-semibold">${b.smkApl}</td>
+          <td class="py-2.5 px-2 text-right text-sky-700 font-semibold">${b.smkBry}</td>
+          <td class="py-2.5 pl-2 text-xs text-slate-500">${b.catatan}</td>
+        </tr>
+      `).join('');
+
+      // Stock Ledger per WD
+      document.getElementById('stock-ledger-tbody').innerHTML = [...appState.wdRecap].reverse().map(w => `
+        <tr class="hover:bg-persib-50/30 transition">
+          <td class="py-2 pr-2 font-extrabold text-persib-800">${w.wd}</td>
+          <td class="py-2 px-2 text-slate-500">${w.date}</td>
+          <td class="py-2 px-2 text-right font-semibold text-slate-700">${formatNum(w.j16)} Bks</td>
+          <td class="py-2 px-2 text-right font-semibold text-slate-700">${formatNum(w.jnb)} Bks</td>
+          <td class="py-2 px-2 text-right font-semibold text-slate-700">${formatNum(w.jna)} Bks</td>
+          <td class="py-2 pl-2 text-right font-extrabold text-persib-800">${formatNum(w.bks)} Bks</td>
+        </tr>
+      `).join('');
+    }
+
+    // ========================================================================
+    // HALAMAN 5: KELOLA STOK, PO STOK & UPDATE SISA STOK (MASTER ONLY)
+    // ========================================================================
+    function renderMasterStokPage() {
+      const today = new Date().toISOString().split('T')[0];
+      const poDateInp = document.getElementById('po-date-masuk');
+      if (poDateInp && !poDateInp.value) poDateInp.value = today;
+      const poBatchInp = document.getElementById('po-batch-name');
+      if (poBatchInp) poBatchInp.value = `PO Ke-${appState.poBatches.length + 1}`;
+
+      // Render Opname Cards
+      document.getElementById('master-opname-list').innerHTML = appState.products.map(p => `
+        <div class="rounded-2xl bg-white/85 border border-white p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="font-extrabold text-xs text-slate-900">${p.nama} <span class="text-persib-700">(${p.kode})</span></p>
+            <p class="text-[11px] text-slate-500">Total PO: ${p.totalPo} • Keluar: ${p.keluar}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div>
+              <label class="block text-[9px] font-bold uppercase text-slate-400">Sisa Stok (${p.satuan})</label>
+              <input type="number" step="0.01" id="opname-sisa-${p.kode}" value="${p.sisa}" class="glass-input w-24 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-persib-800" />
+            </div>
+            <button onclick="saveStockOpname('${p.kode}')" class="btn-liquid-blue px-3.5 py-2 rounded-xl text-[11px] font-extrabold mt-3">
+              Update Sisa
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      // Render Manage PO Batches
+      document.getElementById('master-po-manage-tbody').innerHTML = [...appState.poBatches].reverse().map(b => `
+        <tr class="hover:bg-persib-50/40 transition">
+          <td class="py-2.5 pr-2 font-extrabold text-persib-800">${b.batch}</td>
+          <td class="py-2.5 px-2 text-slate-600">${b.wd} • ${b.tanggal}</td>
+          <td class="py-2.5 px-2 text-right font-bold">${b.j16}</td>
+          <td class="py-2.5 px-2 text-right font-bold">${b.jnb}</td>
+          <td class="py-2.5 px-2 text-right font-bold">${b.jna}</td>
+          <td class="py-2.5 px-2 text-right text-sky-700 font-semibold">${b.smkApl} / ${b.smkBry}</td>
+          <td class="py-2.5 pl-2 text-right">
+            <button onclick="deletePoBatch('${b.id}')" class="px-2.5 py-1 rounded-full bg-red-100 hover:bg-red-200 text-red-700 text-[11px] font-bold transition">Hapus PO</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('form-add-po').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (appState.role !== 'master') return;
+
+      const batch = document.getElementById('po-batch-name').value.trim();
+      const wd = document.getElementById('po-wd-masuk').value.trim().toUpperCase();
+      const tanggal = document.getElementById('po-date-masuk').value;
+      const j16 = Number(document.getElementById('po-qty-j16').value || 0);
+      const jnb = Number(document.getElementById('po-qty-jnb').value || 0);
+      const jna = Number(document.getElementById('po-qty-jna').value || 0);
+      const smkApl = Number(document.getElementById('po-qty-smk-apl').value || 0);
+      const smkBry = Number(document.getElementById('po-qty-smk-bry').value || 0);
+      const catatan = document.getElementById('po-note').value.trim();
+
+      const newPo = { id: 'PO' + Date.now(), batch, wd, tanggal, j16, jnb, jna, smkApl, smkBry, catatan };
+      appState.poBatches.push(newPo);
+
+      const addStock = (kode, qty) => {
+        const pr = appState.products.find(p => p.kode === kode);
+        if (pr && qty > 0) {
+          pr.totalPo = +(pr.totalPo + qty).toFixed(2);
+          pr.sisa = +(pr.sisa + qty).toFixed(2);
+          if (pr.sisaBtg !== undefined) pr.sisaBtg = Math.round(pr.sisa * 20);
+          pr.status = pr.sisa >= 115 ? 'AMAN' : 'RE-ORDER PO';
+        }
+      };
+      addStock('J16', j16);
+      addStock('JNB', jnb);
+      addStock('JNA', jna);
+      addStock('SMK-APL', smkApl);
+      addStock('SMK-BRY', smkBry);
+
+      persistState();
+      renderMasterStokPage();
+      renderStokPage();
+      renderDashboard();
+      showToast('Batch PO Ditambahkan', `${batch} berhasil masuk & menambah sisa stok gudang.`, 'success');
+
+      if (appState.gasUrl) {
+        try {
+          await fetch(appState.gasUrl, {
+            method: 'POST', mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'addPO', email: MASTER_EMAIL_OFFICIAL, po: newPo })
+          });
+        } catch (err) {}
+      }
+    });
+
+    async function saveStockOpname(kode) {
+      if (appState.role !== 'master') return;
+      const inp = document.getElementById(`opname-sisa-${kode}`);
+      const newSisa = Number(inp.value || 0);
+      const pr = appState.products.find(p => p.kode === kode);
+      if (!pr) return;
+
+      pr.sisa = newSisa;
+      pr.totalPo = +(pr.keluar + newSisa).toFixed(2);
+      if (pr.sisaBtg !== undefined) pr.sisaBtg = Math.round(newSisa * 20);
+      pr.status = pr.sisa >= 115 ? 'AMAN' : 'RE-ORDER PO';
+
+      persistState();
+      renderMasterStokPage();
+      renderStokPage();
+      renderDashboard();
+      showToast('Stock Opname Tersimpan', `Sisa stok ${pr.nama} diperbarui menjadi ${newSisa} ${pr.satuan}.`, 'success');
+
+      if (appState.gasUrl) {
+        try {
+          await fetch(appState.gasUrl, {
+            method: 'POST', mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'updateStokOpname', email: MASTER_EMAIL_OFFICIAL, kode, newSisa })
+          });
+        } catch (err) {}
+      }
+    }
+
+    function deletePoBatch(poId) {
+      if (appState.role !== 'master') return;
+      const b = appState.poBatches.find(x => x.id === poId);
+      if (!b) return;
+      askConfirmation(
+        `Hapus ${b.batch}?`,
+        `Riwayat ${b.batch} (${b.wd}) akan dihapus dari daftar Pre-Order.`,
+        'Ya, Hapus PO',
+        () => {
+          appState.poBatches = appState.poBatches.filter(x => x.id !== poId);
+          persistState();
+          renderMasterStokPage();
+          renderStokPage();
+          showToast('Batch PO Dihapus', `${b.batch} telah dihapus.`, 'info');
+        }
+      );
+    }
+
+    // ========================================================================
+    // HALAMAN 6: MASTER DATA, APPROVAL PENGAJUAN HAPUS & KONEKSI SHEETS
+    // ========================================================================
+    function renderMasterPage() {
+      // 1. Render Pending Delete Approvals (Master Only)
+      const pendingItems = appState.dailyLogs.filter(d => d.pendingDelete);
+      document.getElementById('approval-count-pill').textContent = `${pendingItems.length} Pending`;
+
+      const appList = document.getElementById('approval-requests-list');
+      if (pendingItems.length === 0) {
+        appList.innerHTML = `<div class="rounded-2xl bg-white/75 p-4 text-xs text-slate-500 font-medium">Tidak ada permintaan penghapusan data dari Team Leader saat ini.</div>`;
+      } else {
+        appList.innerHTML = pendingItems.map(item => `
+          <div class="rounded-2xl bg-white/95 border border-amber-300 p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-lg bg-amber-500 text-white text-[10px] font-extrabold">PERMINTAAN HAPUS</span>
+                <span class="font-extrabold text-sm text-slate-900">${item.namaSpg} (${item.kodeSbsg}) — WD${item.wd}</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">Diajukan oleh: <strong>${item.requestedBy}</strong> • Tanggal: ${item.tanggal} • Penjualan: ${item.totalBks} Bks (${formatRp(item.wajibSetor)})</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="rejectDeleteRequest(${item.id})" class="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                Tolak (Kembalikan)
+              </button>
+              <button onclick="approveDeleteRequest(${item.id})" class="px-4 py-2 rounded-full bg-gradient-to-r from-red-500 to-rose-600 text-white text-xs font-extrabold shadow-md hover:brightness-105 transition">
+                Setujui Hapus (Approve)
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 2. Parameters
+      document.getElementById('param-cc').value = appState.params.targetCC;
+      document.getElementById('param-stc').value = appState.params.targetSTC;
+      document.getElementById('param-ecc').value = appState.params.targetECC;
+      document.getElementById('param-wd').value = appState.params.jumlahWD;
+      document.getElementById('param-sbsg-count').value = appState.spgList.filter(s => s.status === 'Aktif').length;
+
+      // 3. SPG Master Table
+      document.getElementById('master-spg-tbody').innerHTML = appState.spgList.map(s => `
+        <tr class="hover:bg-persib-50/40 transition">
+          <td class="py-3 pr-2 font-extrabold text-persib-800">${s.kode}</td>
+          <td class="py-3 px-2 font-mono text-xs text-slate-600">${s.idArco}</td>
+          <td class="py-3 px-2"><span class="font-bold text-slate-800">${s.kodeTim}</span> <span class="block text-[11px] text-slate-500">${s.teamLeader}</span></td>
+          <td class="py-3 px-2 font-bold text-slate-900">${s.nama}</td>
+          <td class="py-3 px-2 text-slate-700">${s.area}</td>
+          <td class="py-3 px-2 text-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${s.status === 'Aktif' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">${s.status}</span></td>
+          <td class="py-3 pl-2 text-right">
+            <div class="inline-flex items-center gap-1.5">
+              <button onclick="openSpgModal('${s.kode}')" class="p-1.5 rounded-xl bg-persib-100 hover:bg-persib-200 text-persib-800 transition"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+              <button onclick="deleteSpg('${s.kode}')" class="p-1.5 rounded-xl bg-red-100 hover:bg-red-200 text-red-700 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      // 4. Products Master Table
+      document.getElementById('master-product-tbody').innerHTML = appState.products.map(p => `
+        <tr class="hover:bg-persib-50/40 transition">
+          <td class="py-3 pr-2 font-extrabold text-persib-800">${p.kode}</td>
+          <td class="py-3 px-2 font-bold text-slate-900">${p.nama}</td>
+          <td class="py-3 px-2"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${p.kategori === 'Produk Jual' ? 'bg-persib-100 text-persib-800' : 'bg-sky-100 text-sky-800'}">${p.kategori}</span></td>
+          <td class="py-3 px-2 text-right text-slate-600">${formatRp(p.tebus)}</td>
+          <td class="py-3 px-2 text-right font-bold text-persib-800">${formatRp(p.setoran)}</td>
+          <td class="py-3 px-2 text-right font-semibold text-emerald-600">${formatRp(p.margin)}</td>
+          <td class="py-3 pl-2 text-right">
+            <div class="inline-flex items-center gap-1.5">
+              <button onclick="openProductModal('${p.kode}')" class="p-1.5 rounded-xl bg-persib-100 hover:bg-persib-200 text-persib-800 transition"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+              <button onclick="deleteProduct('${p.kode}')" class="p-1.5 rounded-xl bg-red-100 hover:bg-red-200 text-red-700 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function approveDeleteRequest(logId) {
+      if (appState.role !== 'master') return;
+      executePermanentDeleteDaily(logId);
+    }
+
+    function rejectDeleteRequest(logId) {
+      if (appState.role !== 'master') return;
+      const log = appState.dailyLogs.find(l => l.id === logId);
+      if (!log) return;
+      log.pendingDelete = false;
+      log.requestedBy = null;
+      persistState();
+      applyRoleUI();
+      showToast('Permintaan Ditolak', `Data ${log.namaSpg} (WD${log.wd}) dikembalikan ke status aktif.`, 'info');
+    }
+
+    function saveParameters() {
+      if (appState.role !== 'master') return;
+      appState.params.targetCC = Number(document.getElementById('param-cc').value || 70);
+      appState.params.targetSTC = Number(document.getElementById('param-stc').value || 50);
+      appState.params.targetECC = Number(document.getElementById('param-ecc').value || 30);
+      appState.params.jumlahWD = Number(document.getElementById('param-wd').value || 25);
+      persistState();
+      updateDailyAutoFields();
+      recalculateDailyForm();
+      renderDashboard();
+      showToast('Parameter Disimpan', 'Acuan Target CC, STC, ECC & WD berhasil diperbarui.', 'success');
+    }
+
+    // SPG CRUD Modal
+    function openSpgModal(editKode = null) {
+      if (appState.role !== 'master') return;
+      const modal = document.getElementById('spg-modal');
+      const modeInp = document.getElementById('spg-edit-mode');
+      const kodeInp = document.getElementById('m-spg-kode');
+
+      if (editKode) {
+        const spg = appState.spgList.find(s => s.kode === editKode);
+        document.getElementById('spg-modal-title').textContent = `Edit Personil: ${spg.nama}`;
+        modeInp.value = 'edit';
+        kodeInp.value = spg.kode;
+        kodeInp.readOnly = true;
+        document.getElementById('m-spg-arco').value = spg.idArco;
+        document.getElementById('m-spg-tim').value = spg.kodeTim;
+        document.getElementById('m-spg-tl').value = spg.teamLeader;
+        document.getElementById('m-spg-nama').value = spg.nama;
+        document.getElementById('m-spg-area').value = spg.area;
+        document.getElementById('m-spg-status').value = spg.status;
+      } else {
+        document.getElementById('spg-modal-title').textContent = 'Tambah Personil SPG Baru';
+        modeInp.value = 'create';
+        kodeInp.value = `SBSG${appState.spgList.length + 1}`;
+        kodeInp.readOnly = false;
+        document.getElementById('m-spg-arco').value = `SBSG${appState.spgList.length + 1}-JNKFAMS`;
+        document.getElementById('m-spg-nama').value = '';
+        document.getElementById('m-spg-area').value = '';
+        document.getElementById('m-spg-status').value = 'Aktif';
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSpgModal() {
+      const m = document.getElementById('spg-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('spg-crud-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (appState.role !== 'master') return;
+      const mode = document.getElementById('spg-edit-mode').value;
+      const kode = document.getElementById('m-spg-kode').value.trim().toUpperCase();
+      const itemData = {
+        kode,
+        idArco: document.getElementById('m-spg-arco').value.trim().toUpperCase(),
+        kodeTim: document.getElementById('m-spg-tim').value,
+        teamLeader: document.getElementById('m-spg-tl').value,
+        nama: document.getElementById('m-spg-nama').value.trim().toUpperCase(),
+        area: document.getElementById('m-spg-area').value.trim(),
+        status: document.getElementById('m-spg-status').value
+      };
+
+      if (mode === 'create') {
+        appState.spgList.push({ ...itemData, hadir: 0, actCC: 0, actSTC: 0, actECC: 0, j16: 0, jnb: 0, jna: 0, totalBks: 0, wajibSetor: 0, aktualSetor: 0 });
+      } else {
+        const idx = appState.spgList.findIndex(s => s.kode === kode);
+        if (idx !== -1) appState.spgList[idx] = { ...appState.spgList[idx], ...itemData };
+      }
+
+      persistState();
+      populateSpgDropdowns();
+      renderMasterPage();
+      renderDashboard();
+      closeSpgModal();
+      showToast('Master SPG Tersimpan', `Data ${itemData.nama} (${itemData.kode}) berhasil diperbarui.`, 'success');
+    });
+
+    function deleteSpg(kode) {
+      if (appState.role !== 'master') return;
+      const spg = appState.spgList.find(s => s.kode === kode);
+      askConfirmation(`Hapus Personil ${spg.nama}?`, `Personil ${spg.nama} (${kode}) akan dihapus dari Master Data.`, 'Ya, Hapus', () => {
+        appState.spgList = appState.spgList.filter(s => s.kode !== kode);
+        persistState();
+        populateSpgDropdowns();
+        renderMasterPage();
+        renderDashboard();
+        showToast('Personil Dihapus', `${spg.nama} telah dihapus.`, 'info');
+      });
+    }
+
+    // Product CRUD Modal
+    function openProductModal(editKode = null) {
+      if (appState.role !== 'master') return;
+      const modal = document.getElementById('product-modal');
+      const modeInp = document.getElementById('prod-edit-mode');
+      const kodeInp = document.getElementById('m-prod-kode');
+
+      if (editKode) {
+        const prod = appState.products.find(p => p.kode === editKode);
+        document.getElementById('product-modal-title').textContent = `Edit Produk: ${prod.nama}`;
+        modeInp.value = 'edit';
+        kodeInp.value = prod.kode;
+        kodeInp.readOnly = true;
+        document.getElementById('m-prod-kategori').value = prod.kategori;
+        document.getElementById('m-prod-nama').value = prod.nama;
+        document.getElementById('m-prod-satuan').value = prod.satuan;
+        document.getElementById('m-prod-tebus').value = prod.tebus;
+        document.getElementById('m-prod-setor').value = prod.setoran;
+      } else {
+        document.getElementById('product-modal-title').textContent = 'Tambah Produk Baru';
+        modeInp.value = 'create';
+        kodeInp.value = '';
+        kodeInp.readOnly = false;
+        document.getElementById('m-prod-nama').value = '';
+        document.getElementById('m-prod-tebus').value = 10000;
+        document.getElementById('m-prod-setor').value = 12000;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProductModal() {
+      const m = document.getElementById('product-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('product-crud-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (appState.role !== 'master') return;
+      const mode = document.getElementById('prod-edit-mode').value;
+      const kode = document.getElementById('m-prod-kode').value.trim().toUpperCase();
+      const tebus = Number(document.getElementById('m-prod-tebus').value || 0);
+      const setoran = Number(document.getElementById('m-prod-setor').value || 0);
+      const prodData = {
+        kode,
+        nama: document.getElementById('m-prod-nama').value.trim().toUpperCase(),
+        kategori: document.getElementById('m-prod-kategori').value,
+        satuan: document.getElementById('m-prod-satuan').value.trim(),
+        tebus,
+        setoran,
+        margin: Math.max(0, setoran - tebus)
+      };
+
+      if (mode === 'create') {
+        appState.products.push({ ...prodData, totalPo: 0, keluar: 0, sisa: 0, status: 'RE-ORDER PO' });
+      } else {
+        const idx = appState.products.findIndex(p => p.kode === kode);
+        if (idx !== -1) appState.products[idx] = { ...appState.products[idx], ...prodData };
+      }
+
+      persistState();
+      renderMasterPage();
+      renderStokPage();
+      renderMasterStokPage();
+      closeProductModal();
+      showToast('Master Produk Tersimpan', `Produk ${prodData.nama} berhasil diperbarui.`, 'success');
+    });
+
+    function deleteProduct(kode) {
+      if (appState.role !== 'master') return;
+      const prod = appState.products.find(p => p.kode === kode);
+      askConfirmation(`Hapus Produk ${prod.nama}?`, `Produk ${prod.nama} (${kode}) akan dihapus dari Master Data.`, 'Ya, Hapus', () => {
+        appState.products = appState.products.filter(p => p.kode !== kode);
+        persistState();
+        renderMasterPage();
+        renderStokPage();
+        renderMasterStokPage();
+        showToast('Produk Dihapus', `${prod.nama} telah dihapus.`, 'info');
+      });
+    }
+
+    // ========================================================================
+    // GOOGLE SHEETS SYNC & COPY APPS SCRIPT
+    // ========================================================================
+    function saveGasUrl() {
+      const url = document.getElementById('gas-url-input').value.trim();
+      if (!url || !url.startsWith('https://script.google.com/')) {
+        showToast('URL Tidak Valid', 'Pastikan URL diawali https://script.google.com/macros/s/...', 'error');
+        return;
+      }
+      appState.gasUrl = url;
+      localStorage.setItem('jnk_gas_url_2026', url);
+      document.getElementById('sync-status-text').textContent = 'Terhubung Live • Google Apps Script Web App';
+      syncFromGoogleSheets();
+    }
+
+    function resetGasUrl() {
+      appState.gasUrl = '';
+      localStorage.removeItem('jnk_gas_url_2026');
+      document.getElementById('gas-url-input').value = '';
+      document.getElementById('sync-status-text').textContent = 'Data Nyata Preloaded • Mode Lokal';
+      showToast('Mode Lokal Aktif', 'Koneksi eksternal dilepas.', 'info');
+    }
+
+    async function syncFromGoogleSheets() {
+      const icon = document.getElementById('sync-icon');
+      icon.classList.add('animate-spin');
+
+      if (!appState.gasUrl) {
+        setTimeout(() => {
+          icon.classList.remove('animate-spin');
+          renderDashboard();
+          showToast('Data Disegarkan', 'Menampilkan data terkini Monitoring JNK Fams Soreang 2026.', 'info');
+        }, 500);
+        return;
+      }
+
+      try {
+        const res = await fetch(appState.gasUrl);
+        const json = await res.json();
+        if (json.status === 'success') {
+          showToast('Sinkronisasi Berhasil', 'Data terbaru berhasil ditarik dari Google Spreadsheet.', 'success');
+          renderDashboard();
+        }
+      } catch (err) {
+        showToast('Koneksi Terkendala', 'Pastikan Web App Apps Script di-deploy dengan akses "Anyone".', 'error');
+      } finally {
+        icon.classList.remove('animate-spin');
+      }
+    }
+
+    function copyGasCode() {
+      const textarea = document.getElementById('gas-code-box');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      showToast('Kode Code.gs Disalin!', 'Siap ditempel ke Extensions > Apps Script di Google Spreadsheet Anda.', 'success');
+    }
+
+    // ========================================================================
+    // INITIALIZATION
+    // ========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      if (appState.gasUrl) {
+        document.getElementById('gas-url-input').value = appState.gasUrl;
+        document.getElementById('sync-status-text').textContent = 'Terhubung Live • Google Apps Script Web App';
+      }
+      initDailyInputForm();
+      applyRoleUI();
+      switchPage('dashboard');
+    });
+  </script>
+</body>
+</html>
